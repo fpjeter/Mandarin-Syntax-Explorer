@@ -164,12 +164,12 @@ export const ClassicalGrammarGuide: React.FC = () => {
                 </p>
                 <div className="mt-2 space-y-1.5">
                     <div className="bg-stone-800/40 border border-stone-700/30 rounded-lg px-3 py-2">
-                        <p className="text-[10px] text-amber-300 font-bold">{isZh ? '表示领属（"的"）' : "Showing possession ('s)"}</p>
+                        <p className="text-[10px] text-amber-300 font-bold">{isZh ? '表示领属或修饰（"的"）' : "Showing possession or attribution ('s / of)"}</p>
                         <p className="text-[10px] text-slate-300 mt-0.5">
-                            <span className="text-amber-200 font-chinese-ui">師者，所以傳道授業解惑<strong className="text-amber-400">之</strong>者也。</span>
+                            <span className="text-amber-200 font-chinese-ui">千里<strong className="text-amber-400">之</strong>行，始於足下。</span>
                         </p>
                         <p className="text-[9px] text-slate-500 italic mt-0.5">
-                            {isZh ? '之 = "的"，连接"传道授业解惑"和"者"（……的人）' : '之 = "of", linking "transmitting the Way" to 者 "one who"'}
+                            {isZh ? '之 = "的"，连接修饰语"千里"与中心名词"行"（路程）' : '之 = "of", linking modifier 千里 ("a thousand miles") to head noun 行 ("journey")'}
                         </p>
                     </div>
                     <div className="bg-stone-800/40 border border-stone-700/30 rounded-lg px-3 py-2">
@@ -213,11 +213,11 @@ export const ClassicalGrammarGuide: React.FC = () => {
                 </div>
                 <p className="text-[10px] text-slate-400 mt-2 italic">
                     {isZh ? (
-                        <>其他疑问标记：<span className="text-orange-300 not-italic font-chinese-ui">哉</span>（感叹式），
+                        <>其他疑问标记：<span className="text-orange-300 not-italic font-chinese-ui">哉</span>（感叹反问式，如cc54「豈不痛哉」），
                         {' '}<span className="text-orange-300 not-italic font-chinese-ui">焉</span>（何处/怎样），
                         {' '}<span className="text-orange-300 not-italic font-chinese-ui">邪/耶</span>（yé，疑问语气词）。</>
                     ) : (
-                        <>Other question markers: <span className="text-orange-300 not-italic font-chinese-ui">哉</span> (exclamatory),
+                        <>Other question markers: <span className="text-orange-300 not-italic font-chinese-ui">哉</span> (rhetorical exclamation, e.g. cc54 豈不痛哉),
                         {' '}<span className="text-orange-300 not-italic font-chinese-ui">焉</span> (where/how),
                         {' '}<span className="text-orange-300 not-italic font-chinese-ui">邪/耶</span> (yé, question particle).</>
                     )}
@@ -307,8 +307,8 @@ export const ClassicalGrammarGuide: React.FC = () => {
                         </div>
                         <p className="text-[9px] text-slate-500 italic mt-1">
                             {isZh
-                                ? <>以 = 用/凭借。<span className="not-italic font-chinese-ui text-emerald-300"><strong>以</strong>德報怨</span> "<strong>以</strong>美德回报怨恨"</>
-                                : <>以 = using/by means of. <span className="not-italic font-chinese-ui text-emerald-300"><strong>以</strong>德報怨</span> "<strong>with</strong> virtue repay resentment"</>
+                                ? <>以 = 用/凭借。<span className="not-italic font-chinese-ui text-emerald-300"><strong>以</strong>德報怨</span> "<strong>以</strong>美德回报怨恨"；去声介词<span className="not-italic font-chinese-ui text-emerald-300"><strong>為</strong>（wèi）</span>同样置于动词前，如cc55「<strong>為</strong>人謀而不忠乎」（替别人谋划）。</>
+                                : <>以 = using/by means of. <span className="not-italic font-chinese-ui text-emerald-300"><strong>以</strong>德報怨</span> "<strong>with</strong> virtue repay resentment"; fourth-tone coverb <span className="not-italic font-chinese-ui text-emerald-300"><strong>為</strong> (wèi)</span> also precedes the verb, as in cc55 <strong>為</strong>人謀而不忠乎 ("plan <strong>on behalf of</strong> others").</>
                             }
                         </p>
                     </div>
@@ -334,7 +334,7 @@ export const ClassicalGrammarGuide: React.FC = () => {
                     ] : [
                         ['Sequential', '學而時習之', '"study and then practice it"'],
                         ['Contrastive', '學而不思則罔', '"study but not think = lost"'],
-                        ['Conditional', '人不知而不慍', '"others don\'t know, yet not upset"'],
+                        ['Concessive', '人不知而不慍', '"others don\'t know, yet not upset"'],
                     ] as const).map(([type, example, meaning]) => (
                         <div key={type} className="flex items-baseline gap-2">
                             <span className="text-[9px] font-bold text-violet-300 uppercase tracking-wider min-w-[72px]">{type}</span>
@@ -358,15 +358,15 @@ export const ClassicalGrammarGuide: React.FC = () => {
                 </p>
             </section>
 
-            {/* ── 10. Classical Causatives (使/令) ── */}
+            {/* ── 10. Classical Causatives & Putatives (使/令 · 使動/意動) ── */}
             <section>
                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-cyan-400 mb-1.5">
-                    {isZh ? '使役句（使/令）' : 'Classical Causatives (使/令)'}
+                    {isZh ? '使役与意动（使/令 · 使動/意動）' : 'Causatives & Putatives (使/令 · 使動/意動)'}
                 </h3>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
                     {isZh
-                        ? <>使役句表达"某人让另一人做某事"。公式：<strong>施事 + 使/令 + [兼语名词] + [动词短语]</strong>。兼语名词同时充当"使"的宾语和嵌套动词短语的主语——树清楚地揭示了这种双重角色。但文言文更常见的是<strong>隐含使役</strong>：不及物动词被及物化使用。如cc43中<strong>興國</strong>（使国兴盛）和<strong>亡身</strong>（使自身灭亡）——興和亡本是不及物动词，却直接带了宾语，这种结构错配就是教学要点。这和现代让/叫兼语句（兼語句）平行。</>
-                        : <>Causatives express &quot;one person causes another to act.&quot; The formula is: <strong>Agent + 使/令 + [Pivot NP] + [VP]</strong>. The Pivot noun simultaneously serves as the object of 使 and the subject of the embedded VP — the tree reveals this dual role clearly. But classical Chinese more commonly expresses causation <strong>implicitly</strong>, through transitivity shift: intransitive verbs used transitively. In cc43, <strong>興國</strong> means &quot;cause the state to prosper&quot; and <strong>亡身</strong> means &quot;cause oneself to perish&quot; — 興 and 亡 are intransitive verbs taking direct objects, and that structural mismatch IS the teaching point. This parallels modern 让/叫 pivotal constructions (兼語句).</>
+                        ? <>显式使役句用<strong>使/令 + 兼语 + 动词短语</strong>（如cc33、cc48）：兼语名词同时充当"使"的宾语和后一动作的主语。文言更常用词类活用：<strong>使动用法</strong>让不及物动词或形容词带宾语表示"使……怎样"，如cc43<strong>興國/亡身</strong>（使国兴盛/使身灭亡）、cc47<strong>苦其心志</strong>；<strong>意动用法</strong>则表示"以……为……/感到……"，如cc2<strong>樂之者</strong>（以之为乐的人）。</>
+                        : <>Explicit causatives use <strong>使/令 + [Pivot NP] + [VP]</strong> (cc33, cc48), where the double-duty Pivot is simultaneously the object of 使 and the subject of the embedded VP. Classical Chinese also shifts transitivity directly: <strong>causative usage (使動用法)</strong> makes an intransitive verb or adjective mean &quot;cause X to V&quot; (cc43 <strong>興國 / 亡身</strong>, cc47 <strong>苦其心志</strong>), while <strong>putative usage (意動用法)</strong> means &quot;consider / delight in X as V&quot; (cc2 <strong>樂之者</strong>, &quot;one who finds joy in it&quot;).</>
                     }
                 </p>
             </section>
@@ -378,8 +378,8 @@ export const ClassicalGrammarGuide: React.FC = () => {
                 </h3>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
                     {isZh
-                        ? <>文言文可以把宾语放在动词<strong>前面</strong>——和现代汉语的语序相反。两种主要类型：<strong>(a) 疑问前置</strong>：何/安 + 动词（如cc32"何以有君"、cc36"安能食人"），以及<strong>(b) 指示代词是</strong>回指话题从句（如cc35"是謂天"）。</>
-                        : <>Classical Chinese can move the object <strong>before</strong> the verb — opposite of modern SVO word order. Two main patterns: <strong>(a) interrogative fronting</strong>: 何/安 + Verb (e.g. cc32 &quot;何以有君&quot;, cc36 &quot;安能食人&quot;), and <strong>(b) demonstrative 是</strong> resuming a clause-topic (e.g. cc35 &quot;是謂天&quot;).</>
+                        ? <>文言文在三类环境中把宾语移到动词或介词<strong>前面</strong>：<strong>(a) 疑问代词前置</strong>（如cc27"吾誰欺"、cc32"何以有君"）；<strong>(b) 否定句代词前置</strong>（未/莫 + 代词 + 动词，如cc14"未之有也"、cc49"莫我知也夫"，另有cc36反身代词"自食"，而其后半句"安能食人"中的"安"是疑问状语"怎么"，"人"仍是动后宾语）；<strong>(c) 指示代词"是"或提宾助词"之"复指前置</strong>（如cc35"是謂天"、cc50"何陋之有"）。</>
+                        : <>Classical Chinese moves an object <strong>before</strong> its verb or coverb in three settings: <strong>(a) interrogative pronoun fronting</strong> (cc27 &quot;吾誰欺&quot;, cc32 &quot;何以有君&quot;), <strong>(b) negated pronoun fronting</strong> after 未/莫 (cc14 &quot;未之有也&quot;, cc49 &quot;莫我知也夫&quot;; compare reflexive object fronting &quot;自食&quot; in cc36, whereas &quot;安&quot; in &quot;安能食人&quot; is a fronted interrogative adverb &quot;how&quot; with post-verbal object 人), and <strong>(c) demonstrative 是 or resumptive 之 fronting</strong> (cc35 &quot;是謂天&quot;, cc50 &quot;何陋之有&quot;).</>
                     }
                 </p>
                 <p className="text-[11px] text-amber-200/80 leading-relaxed mt-1.5">
@@ -397,14 +397,14 @@ export const ClassicalGrammarGuide: React.FC = () => {
                 </h3>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
                     {isZh
-                        ? <>文言文可以用<strong>裸形容词</strong>做谓语——不需要"是"、"很"或任何系词。如cc40中<strong>蒹葭蒼蒼</strong>（芦苇苍翠），蒼蒼直接充当评论，没有动词。这是文言和现代汉语之间最根本的结构差异。文言还用<strong>為</strong>做<strong>准系词</strong>，表达"算作/被视为"：如cc39中<strong>民為貴</strong>（人民算是最重要的）。</>
-                        : <>Classical Chinese can predicate with a <strong>bare adjective</strong> — no 是, no 很, no copula at all. In cc40, <strong>蒹葭蒼蒼</strong> (&quot;the reeds are lush&quot;) has 蒼蒼 directly as the Comment, with no verb. This is the most fundamental structural difference between classical and modern Chinese. Classical also uses <strong>為</strong> as a <strong>quasi-copula</strong> meaning &quot;counts as / is valued as&quot;: cc39&apos;s <strong>民為貴</strong> (&quot;the people count as most important&quot;).</>
+                        ? <>文言文可以用<strong>裸形容词</strong>做谓语——不需要"是"、"很"或任何系词。如cc40中<strong>蒹葭蒼蒼</strong>（芦苇苍翠），蒼蒼直接充当评论，没有动词。这是文言和现代汉语之间最根本的结构差异。文言还用<strong>為</strong>（cc39<strong>民為貴</strong>，"算作"）和<strong>乃</strong>（cc53<strong>當立者乃公子扶蘇</strong>，"就是"）作<strong>准系词</strong>。</>
+                        : <>Classical Chinese can predicate with a <strong>bare adjective</strong> — no 是, no 很, no copula at all. In cc40, <strong>蒹葭蒼蒼</strong> (&quot;the reeds are lush&quot;) has 蒼蒼 directly as the Comment, with no verb. This is the most fundamental structural difference between classical and modern Chinese. Classical also uses <strong>為</strong> (cc39 <strong>民為貴</strong>, &quot;counts as&quot;) and <strong>乃</strong> (cc53 <strong>當立者乃公子扶蘇</strong>, &quot;is indeed&quot;) as <strong>quasi-copulas</strong>.</>
                     }
                 </p>
                 <p className="text-[11px] text-amber-200/80 leading-relaxed mt-1.5">
                     {isZh
-                        ? <>⚠️ <strong>重要区分</strong>：此处的<strong>為</strong>意为"算作/被视为"，<strong>不是</strong>现代"为"（为了/因为）。文言為至少有三种读法：系词"算作"（cc39）、转化动词"变成"（cc40白露為霜）、被动标记（cc41）。</>
-                        : <>⚠️ <strong>Critical distinction</strong>: <strong>為</strong> here means &quot;counts as,&quot; <strong>NOT</strong> modern 为 (&quot;for/because&quot;). Classical 為 has at least three readings: copula &quot;counts as&quot; (cc39), transformative &quot;become&quot; (cc40: 白露為霜), and passive marker (cc41).</>
+                        ? <>⚠️ <strong>重要区分</strong>：文言<strong>為</strong>有四种核心读法：阳平 wéi 作准系词"算作"（cc39）、转化动词"变成"（cc40白露為霜）、被动标记（cc41）；去声 wèi 作介词"替/为了"（cc55為人謀而不忠乎）。</>
+                        : <>⚠️ <strong>Critical distinction</strong>: Classical <strong>為</strong> has four core uses: second-tone <em>wéi</em> as quasi-copula &quot;counts as&quot; (cc39), transformative &quot;become&quot; (cc40 白露為霜), and passive marker (cc41), plus fourth-tone <em>wèi</em> as benefactive coverb &quot;for / on behalf of&quot; (cc55 為人謀而不忠乎).</>
                     }
                 </p>
             </section>
@@ -438,18 +438,18 @@ export const ClassicalGrammarGuide: React.FC = () => {
                         ['Topic', '句子讨论的对象，和现代汉语一样'],
                         ['Comment', '对话题的全部描述'],
                         ['Head Verb', '核心动词，以粗底边标记'],
-                        ['Adjunct', '动词前修饰语：介词、否定词或副词'],
-                        ['Complement', '动词后成分：结果、趋向或延续'],
-                        ['Connective', '连接虚词如而、则、故'],
-                        ['Particle', '虚词：之/乎/者/也/焉'],
+                        ['Adjunct', '动词前修饰语：介词短语、否定词、副词或结果标记"則"'],
+                        ['Complement', '动词后补充成分：结果、比较或施事来源（於字短语）'],
+                        ['Pivot', '兼语名词：同时充当使役动词宾语与后一动作主语'],
+                        ['Particle', '虚词与连词：之/乎/者/所/也/矣/焉及连词"而"'],
                     ] : [
                         ['Topic', 'What the sentence is about, just like modern Mandarin'],
                         ['Comment', 'Everything said about the Topic'],
                         ['Head Verb', 'The main action word, marked with a thick bottom border'],
-                        ['Adjunct', 'Pre-verbal modifier: coverbs, negation, or adverbs'],
-                        ['Complement', 'Post-verbal element: result, direction, or continuation'],
-                        ['Connective', 'Linking particles like 而, 則, 故'],
-                        ['Particle', 'Function words: 之/乎/者/也/焉'],
+                        ['Adjunct', 'Pre-verbal modifier: coverb phrases, negation, adverbs, or consequence 則'],
+                        ['Complement', 'Post-verbal element: result, comparison, or 於-phrase source/agent'],
+                        ['Pivot', 'Double-duty noun: object of 使/令 and subject of the next verb'],
+                        ['Particle', 'Function words & connectives: 之/乎/者/所/也/矣/焉 and linking 而'],
                     ] as const).map(([label, desc]) => (
                         <div key={label} className="flex items-baseline gap-2">
                             <span className="text-[10px] font-bold text-slate-200 whitespace-nowrap">{label}</span>

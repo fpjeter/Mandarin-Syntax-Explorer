@@ -104,7 +104,7 @@ export const glossary: Record<GrammarRole, GlossaryEntry> = {
     Particle: {
         headline: 'A small grammatical word',
         detail:
-            'Short words added to sentences or verbs to show tense, mood, or grammatical role. Examples include 了 (completion) and 吗 (question mark). In Potential Complements (可能补语), the **得** or **不** are just small particles inserted to show possibility: "can" or "cannot" do it.',
+            'Short words added to sentences or verbs to show aspect, mood, or grammatical role. Examples include 了 (completion) and 吗 (question particle). In Potential Complements (可能补语), 得 or 不 are small particles inserted to show possibility: "can" or "cannot" do it.',
         headlineZh: '助词',
         detailZh: '附着在句子或动词上、表示时态、语气或语法关系的小词。比如了（完成）和吗（疑问）。在可能补语中，得或不就是插在中间表示"能"或"不能"的助词。',
     },
@@ -139,7 +139,7 @@ export const glossary: Record<GrammarRole, GlossaryEntry> = {
     Complement: {
         headline: 'Extra info completing a verb',
         detail:
-            'Comes after the verb to add info about the result, direction, possibility, or degree of the action. The particle **得** plays two different roles depending on the complement type: in a Degree Complement (程度补语), 得 links the verb to a full description of *how* the action was done (e.g. 跑得快). In a Potential Complement (可能补语), 得/不 are small internal switches that signal whether the result *can* or *cannot* be achieved.',
+            'Comes after the verb to add info about the result, direction, possibility, or degree of the action. The particle 得 plays two different roles depending on the complement type: in a Degree Complement (程度补语), 得 links the verb to a full description of how the action was done (e.g. 跑得快). In a Potential Complement (可能补语), 得/不 are small internal switches that signal whether the result can or cannot be achieved.',
         headlineZh: '补语',
         detailZh: '跟在动词后面、补充说明结果、趋向、可能性或程度的成分。得在不同补语中有不同作用：在程度补语中，得连接动词和对动作方式的描述（如跑得快）；在可能补语中，得/不是表示"能"或"不能"达到结果的标记。',
     },
@@ -181,9 +181,9 @@ export const glossary: Record<GrammarRole, GlossaryEntry> = {
     Pivot: {
         headline: 'A noun that plays two grammatical roles at once',
         detail:
-            'In a pivotal construction (兼语句), one noun is simultaneously the object of the first verb and the subject of the second. E.g. in 老师让学生回答 (the teacher had the students answer), 学生 is the object of 让 and the subject of 回答.',
+            'In a pivotal construction (兼语句), one noun phrase serves simultaneously as the object of the first verb and the subject of the second verb phrase. For example, in 老师让学生回答问题 ("the teacher had the students answer the question"), 学生 is both the object of 让 and the subject of 回答问题.',
         headlineZh: '兼语',
-        detailZh: '在兼语句中，一个名词同时充当前一个动词的宾语和后一个动词的主语。比如"老师让学生回答"中，学生既是"让"的宾语，又是"回答"的主语。',
+        detailZh: '在兼语句中，一个名词短语同时充当前一个动词的宾语和后一个动词短语的主语。比如"老师让学生回答问题"中，"学生"既是"让"的宾语，又是"回答问题"的主语。',
     },
     Copula: {
         headline: 'The linking verb "to be"',

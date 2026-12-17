@@ -1,8 +1,6 @@
 import React, { useState, useRef } from 'react';
-import type { SentenceData } from '../types/grammar';
 import type { GrammarRole } from '../types/grammar';
 import { glossary } from '../data/glossary';
-import { renderExplanation } from '../utils/renderExplanation';
 import { TreeVisualKey } from './TreeVisualKey';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -65,14 +63,14 @@ const LinguisticFootnote: React.FC = () => {
                     {isZh ? (
                         <>
                             <li><strong className="text-slate-300">话题和评论</strong>是核心结构划分。每个句子先说明讨论的对象（话题），再对其进行描述（评论）。</li>
-                            <li><strong className="text-slate-300">为什么把"把"和"被"标记为"核心动词"？</strong>你可能学过把和被是介词或标记词，这也是有效的描述。在我们的树中标记为核心动词，是因为这样可以让把、被、让、叫字句使用相同的树形结构。你不需要选边站——无论怎么标记，语法的运作方式都是一样的。</li>
+                            <li><strong className="text-slate-300">为什么"把"和"被"的树形结构不同？</strong>"把"字短语不引入新的施事者，因此在树中作为动词前的<strong>状语 / 介词（处置标记）</strong>修饰核心动词短语；而"被"引出内部动作的施事者，因此与兼语动词（让、叫）平行，标记为带<strong>嵌套从句</strong>的被动矩阵<strong>核心动词</strong>。</li>
                             <li><strong className="text-slate-300">幽灵节点</strong>。当中文因为听话人已知而省略代词时，树中会显示一个淡化的"幽灵"节点来标示该词省略的位置。这让底层逻辑清晰可见，同时不会干扰句子的表层呈现。</li>
                             <li><strong className="text-slate-300">补语子类型</strong>（结果、趋向、程度、可能）以徽章形式显示在树节点上，让你一目了然地区分它们。</li>
                         </>
                     ) : (
                         <>
                             <li><strong className="text-slate-300">Topic and Comment</strong> is the core structural split. Every sentence names what it is about (Topic), then says something about it (Comment).</li>
-                            <li><strong className="text-slate-300">Why 把 and 被 are labeled "Head Verb."</strong> You may have learned that 把 and 被 are prepositions or markers. That is a valid description. In our trees, we label them as Head Verbs because it lets us show 把, 被, 让, and 叫 sentences using the same consistent tree shape. You do not need to pick sides; the grammar works the same way regardless of the label.</li>
+                            <li><strong className="text-slate-300">How 把 and 被 are modeled.</strong> A 把 phrase repositions a specific object before the main verb without changing who does the action, so it sits inside the Comment as a pre-verbal <strong>Adjunct / Preposition (disposal marker)</strong>. By contrast, 被 introduces a new actor for an undergone event, so we model 被 as a passive matrix <strong>Head Verb</strong> taking an <strong>Embedded Clause</strong>.</li>
                             <li><strong className="text-slate-300">Ghost nodes.</strong> When Mandarin drops a pronoun because the listener already knows who is being discussed, the tree shows a faded "ghost" node where that word would have been. This makes the underlying logic visible without cluttering the sentence.</li>
                             <li><strong className="text-slate-300">Complement subtypes</strong> (result, direction, degree, potential) are shown as badges on the tree nodes, so you can tell them apart at a glance.</li>
                         </>
@@ -90,22 +88,20 @@ const LinguisticFootnote: React.FC = () => {
 };
 
 interface GrammarGuideProps {
-    tab: 'framework' | 'sentence';
-    selectedSentence?: SentenceData;
+    tab?: 'framework';
     onOpenGlossary?: (role: GrammarRole) => void;
 }
 
 /**
- * Shared content for the "Framework" and "This Sentence" tabs.
+ * Shared content for the Modern Mandarin "Framework" guide.
  * Rendered in both the desktop sidebar Explainer and the mobile Guide pane.
  */
-export const GrammarGuide: React.FC<GrammarGuideProps> = ({ tab, selectedSentence, onOpenGlossary }) => {
+export const GrammarGuide: React.FC<GrammarGuideProps> = ({ onOpenGlossary }) => {
     const { language } = useLanguage();
     const isZh = language === 'zh';
 
-    if (tab === 'framework') {
-        return (
-            <div className="space-y-5">
+    return (
+        <div className="space-y-5">
                 {/* ── 1. Topic and Comment ── */}
                 <section>
                     <h3 className="text-[10px] font-bold uppercase tracking-widest text-fuchsia-400 mb-1.5">
@@ -152,9 +148,8 @@ export const GrammarGuide: React.FC<GrammarGuideProps> = ({ tab, selectedSentenc
                     </h3>
                     <p className="text-[11px] text-slate-300 leading-relaxed">
                         {isZh
-                            ? <>有时候，英文翻译会让我们误以为某个词是"施事者"（Agent），而中文语法实际上将其视为<strong className="text-fuchsia-300">话题</strong>。这在被字句和把字句中尤其容易混淆。在顶部菜单中，你会看到一个<strong className="text-cyan-300">语义角色</strong>切换按钮。点击它会临时揭去结构标签（话题/评论），展示底层的真实角色（施事/受事），帮你看到事件本身从未改变——只是句法的焦点发生了转移！</>
-                            : <>Sometimes, an English translation tricks us into thinking a word is the "doer" (Agent) when Chinese grammar treats it as a <strong className="text-fuchsia-300">Topic</strong>. This is notoriously tricky in 被 (Passive) and 把 (Disposal) sentences. In the header menu, you will see a <strong className="text-cyan-300">Semantic Roles</strong> toggle button.
-                            Clicking it will temporarily peel back the structural labels (Topic/Comment) to reveal the underlying reality (Agent/Patient), helping you see that the actual event never changed—only the syntactic focal point shifted!</>
+                            ? <>有时候，翻译会让我们把句首名词误认为"施事者"，而中文语法实际上将其视为<strong className="text-fuchsia-300">话题</strong>——这在受事话题句、被字句和把字句中尤其常见。打开画布右上角的工具栏（<strong>⚙</strong>）并点击<strong className="text-cyan-300">语义角色（θ）</strong>开关，现代汉语与文言文模式都会在句法标签旁额外叠加<strong className="text-cyan-300">θ 语义胶囊</strong>（施事、受事、感受者、致使者、客体），让你直观对比表层句法焦点与底层事件角色。</>
+                            : <>Sometimes a translation tricks us into thinking the opening noun is the "doer" (Agent) when Chinese grammar treats it as a <strong className="text-fuchsia-300">Topic</strong>, especially in patient-topic, 被 (passive), and 把 (disposal) sentences. Open the canvas settings toolbar (<strong>⚙</strong> in the top-right corner of the tree) and toggle <strong className="text-cyan-300">Semantic Roles (θ)</strong>: across both Modern and Classical modes, additive <strong className="text-cyan-300">θ role pills</strong> (Agent, Patient, Experiencer, Causer, Theme) appear alongside the syntactic labels so you can compare surface framing against who actually did what to whom.</>
                         }
                     </p>
                 </section>
@@ -367,6 +362,13 @@ export const GrammarGuide: React.FC<GrammarGuideProps> = ({ tab, selectedSentenc
                             </span>
                         </li>
                         <li>
+                            <span className="text-slate-300 font-semibold">Huang, C.-T.J., Li, Y.-H.A. &amp; Simpson, A. (2009).</span>{' '}
+                            <em>The Syntax of Chinese</em>. Cambridge University Press.{' '}
+                            <span className="text-slate-500">
+                                {isZh ? '— 现代汉语句法（把字句、被字句、补语与话题结构）的经典生成语法专著。' : '— Landmark monograph on modern Chinese syntax covering bǎ, bèi, complements, and topic structures.'}
+                            </span>
+                        </li>
+                        <li>
                             <span className="text-slate-300 font-semibold">Huang, C.-T.J., Li, Y.-H.A. &amp; Simpson, A. (Eds.). (2014).</span>{' '}
                             <em>The Handbook of Chinese Linguistics</em>. Wiley-Blackwell.{' '}
                             <span className="text-slate-500">
@@ -375,39 +377,6 @@ export const GrammarGuide: React.FC<GrammarGuideProps> = ({ tab, selectedSentenc
                         </li>
                     </ul>
                 </section>
-            </div>
-        );
-    }
-
-    // 'sentence' tab
-    if (selectedSentence?.explanation) {
-        const explanationText = typeof selectedSentence.explanation === 'string'
-            ? selectedSentence.explanation
-            : (isZh && selectedSentence.explanation?.zh)
-                ? selectedSentence.explanation.zh
-                : (selectedSentence.explanation?.en ?? '');
-        return (
-            <>
-                <div className="mb-2.5">
-                    <p className="text-base font-semibold text-slate-100">{selectedSentence.chinese}</p>
-                    <p className="text-[10px] text-slate-400 italic mt-0.5">"{selectedSentence.translation}"</p>
-                </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                    {renderExplanation(explanationText)}
-                </p>
-            </>
-        );
-    }
-
-    return (
-        <p className="text-[11px] text-slate-400 leading-relaxed italic">
-            {isZh
-                ? <>从列表中选择一个句子来查看它的语法树。点击任何{' '}<span className="text-fuchsia-400 not-italic font-bold">话题</span>或{' '}<span className="text-blue-400 not-italic font-bold">评论</span>{' '}节点来展开它，将鼠标悬停在标签上可以看到快速说明。</>
-                : <>Pick a sentence from the list to see its tree. Tap any{' '}
-                <span className="text-fuchsia-400 not-italic font-bold">TOPIC</span> or{' '}
-                <span className="text-blue-400 not-italic font-bold">COMMENT</span>{' '}
-                node to expand it, and hover any label for a quick explanation.</>
-            }
-        </p>
+        </div>
     );
 };

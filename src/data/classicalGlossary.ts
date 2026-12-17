@@ -175,11 +175,11 @@ export const classicalGlossary: Record<GrammarRole, GlossaryEntry> = {
         detailZh: '离合词的名词部分。和离合词动词部分一样，这主要是现代汉语的构造。',
     },
     Pivot: {
-        headline: 'A noun playing two roles at once',
+        headline: 'A noun playing two grammatical roles at once',
         detail:
-            'In a pivotal construction, one noun is simultaneously the object of the first verb and the subject of the second. This pattern exists in both classical and modern Chinese.',
+            'In a pivotal construction (兼語句), one noun phrase serves simultaneously as the object of the first verb (such as 使 or 令) and the subject of the following verb phrase. For example, in 天帝使我長百獸 ("the Heavenly Emperor appointed me to lead the hundred beasts"), 我 is both the object of 使 and the subject of 長百獸.',
         headlineZh: '兼语',
-        detailZh: '在兼语句中，一个名词同时充当前一个动词的宾语和后一个动词的主语。这种句式在文言和现代汉语中都存在。',
+        detailZh: '在兼语句中，一个名词短语同时充当前一个动词（如「使」「令」）的宾语和后一个动词短语的主语。如「天帝使我長百獸」中，「我」既是「使」的宾语，又是「長百獸」的主语。',
     },
     Copula: {
         headline: 'The linking verb "to be"',
@@ -198,8 +198,8 @@ export const classicalGlossary: Record<GrammarRole, GlossaryEntry> = {
     'Embedded Clause': {
         headline: 'A sentence hiding inside a sentence',
         detail:
-            'A fully-formed mini-sentence that is nested inside a larger structure. In cc41 (信為人所笑), the entire 人所笑 ("people laughing at [him]") is an Embedded Clause inside the passive 為 frame. In cc33, the clause 謂安陵君曰 nests inside the causative 使. These embedded clauses are where classical Chinese hides its deepest structures.',
+            'A complete mini-clause nested inside a larger structure. In cc41 (信為人所笑), 人所笑 ("others laughing at [him]") is an Embedded Clause inside the passive 為 frame. In cc33 (秦王使人謂安陵君曰), 人謂安陵君曰 nests under the causative 使, with 人 serving as the double-duty Pivot.',
         headlineZh: '嵌套从句',
-        detailZh: '嵌套在更大结构内部的完整小句子。cc41"信為人所笑"中，"人所笑"（人们嘲笑他）是嵌套在被动"為"框架内的从句。cc33中"謂安陵君曰"嵌套在使役动词"使"之下。这些嵌套从句正是文言文隐藏最深层结构的地方。',
+        detailZh: '嵌套在更大结构内部的小分句。cc41「信為人所笑」中，「人所笑」是嵌套在被动「為」框架内的从句；cc33「秦王使人謂安陵君曰」中，「人謂安陵君曰」嵌套在使役动词「使」之下，由兼语「人」连接前后两层动作。',
     },
 };

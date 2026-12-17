@@ -1,9 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mandarin-red: #E03C31;
   --color-mandarin-gold: #F4C430;
-  --color-jade: #00A36C;
+}
+
+@keyframes pop-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @layer base {
@@ -13,13 +22,13 @@
 
   /* Keyboard accessibility: visible focus ring only on keyboard navigation */
   :focus-visible {
-    outline: 2px solid theme('colors.blue.500');
+    outline: 2px solid var(--color-blue-500, #3b82f6);
     outline-offset: 2px;
     border-radius: 4px;
   }
 }
 
-/* Custom Utilities for Glassmorphism */
+/* Custom Utilities for Glassmorphism & Motion */
 @layer utilities {
   .glass-panel {
     @apply bg-slate-900/60 border border-slate-700/50 shadow-xl;
@@ -27,6 +36,10 @@
 
   .text-glow {
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+
+  .animate-pop-up {
+    animation: pop-slide-up 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .font-chinese-display {
@@ -97,6 +110,29 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     background-color: rgb(15 23 42 / 0.4);
+  }
+}
+
+/* Accessibility: honor user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ping,
+  .animate-pulse,
+  .animate-pop-up {
+    animation: none !important;
+  }
+
+  .react-flow__edge.animated path {
+    animation: none !important;
+    stroke-dasharray: none !important;
   }
 }
 

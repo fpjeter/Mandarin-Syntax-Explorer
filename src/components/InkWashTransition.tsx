@@ -1,4 +1,6 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
+import { i18n } from '../i18n/strings';
 
 interface InkWashTransitionProps {
     active: boolean;
@@ -17,16 +19,14 @@ const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
 }));
 
 /**
- * Cinematic mode-switch overlay with enhanced visuals.
- *
- * Sequence:
- *   1. Screen fades to near-black (0 -> 450ms)
- *   2. Floating particles drift + glow behind title
- *   3. Title card sweeps in with shimmer effect (300ms -> 800ms)
- *   4. Hold at full opacity (mode switches underneath)
- *   5. Everything fades out together (active set to false -> 600ms exit)
+ * Cinematic mode-switch overlay with reduced-motion short-circuit.
  */
 export default function InkWashTransition({ active, targetMode }: InkWashTransitionProps) {
+    const prefersReducedMotion = useReducedMotion();
+    const { language } = useLanguage();
+
+    if (prefersReducedMotion) return null;
+
     const isToClassical = targetMode === 'classical';
 
     const bgColor = isToClassical
@@ -43,6 +43,7 @@ export default function InkWashTransition({ active, targetMode }: InkWashTransit
             {active && (
                 <motion.div
                     key="ink-transition"
+                    aria-hidden="true"
                     className="fixed inset-0 z-[9999] pointer-events-none flex items-center justify-center"
                     style={{ background: bgColor }}
                     initial={{ opacity: 0 }}
@@ -187,7 +188,7 @@ export default function InkWashTransition({ active, targetMode }: InkWashTransit
                                 transition: { delay: 0.45, duration: 0.35, ease: 'easeOut' },
                             }}
                         >
-                            {isToClassical ? 'Classical Chinese' : 'Modern Mandarin'}
+                            {isToClassical ? i18n.TRANSITION_CLASSICAL_SUBTITLE[language] : i18n.TRANSITION_MODERN_SUBTITLE[language]}
                         </motion.span>
 
                         {/* Bottom decorative line */}

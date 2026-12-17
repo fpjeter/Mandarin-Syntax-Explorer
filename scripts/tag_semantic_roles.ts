@@ -1,30 +1,37 @@
 /**
- * Automated Semantic Role Tagger (JSON AST Version)
- * 
- * Applies the "Primary Actors Only" 5-role palette to all untagged Topic/Subject nodes.
- * Uses AST traversal to find the corresponding Head Verb and determine Agent/Experiencer/Theme/Causer.
+ * Conservative Semantic Role Tagger Helper (JSON AST Version)
+ *
+ * Audits untagged non-clausal Topic/Subject nodes against high-confidence verb cues
+ * (Pivotal Causer/Pivot, psych Experiencer, copular/stative Theme).
+ * Does NOT blindly default Topics/Subjects to Agent or Objects to Patient.
+ *
+ * Usage:
+ *   npx tsx scripts/tag_semantic_roles.ts           # Read-only dry-run report (default)
+ *   npx tsx scripts/tag_semantic_roles.ts --write   # Write high-confidence tags in-place
  */
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import type { GrammarNodeData, SemanticRole, SentenceData } from '../src/types/grammar.ts';
 
-const EXPERIENCER_VERBS = ['觉得', '喜欢', '讨厌', '怕', '知道', '想', '爱', '希望',
+const EXPERIENCER_VERBS = [
+    '觉得', '喜欢', '讨厌', '怕', '知道', '想', '爱', '希望',
     '感到', '认为', '担心', '害怕', '高兴', '心疼', '着急', '看见', '听到',
     '以为', '明白', '了解', '记得', '羡慕', '佩服', '恨', '介意',
-    '后悔', '嫌', '满意', '懂'];
-
-const CAUSER_VERBS = ['让', '叫', '请', '派', '使', '要求', '命令'];
-
-const filesToProcess = [
-    'src/data/modern_sentences.json',
-    'src/data/classical_sentences.json'
+    '后悔', '嫌', '满意', '懂',
 ];
 
-let totalEdits = 0;
+const CAUSER_VERBS = ['让', '叫', '请', '派', '使', '要求', '命令', '令'];
 
-// Helper to find the first Head Verb or Copula within a node and its descendants
-function findFirstVerb(node: any): { verbText: string, isCopula: boolean } | null {
-    if (!node) return null;
-    
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
+const filesToProcess = [
+    'src/data/modern_sentences.json',
+    'src/data/classical_sentences.json',
+];
+
+const shouldWrite = process.argv.includes('--write');
+let totalCandidates = 0;
+
+function findFirstVerb(node: GrammarNodeData): { verbText: string; isCopula: boolean } | null {
     if (node.role === 'Head Verb' && node.text?.hanzi) {
         return { verbText: node.text.hanzi, isCopula: false };
     }
@@ -32,7 +39,7 @@ function findFirstVerb(node: any): { verbText: string, isCopula: boolean } | nul
         return { verbText: node.text.hanzi, isCopula: true };
     }
 
-    if (node.children && Array.isArray(node.children)) {
+    if (Array.isArray(node.children)) {
         for (const child of node.children) {
             const found = findFirstVerb(child);
             if (found) return found;
@@ -41,41 +48,48 @@ function findFirstVerb(node: any): { verbText: string, isCopula: boolean } | nul
     return null;
 }
 
-// Recursive AST traversal to tag nodes
-function traverseAndTag(node: any, parent: any | null, isPivotalCategory: boolean): number {
+function traverseAndTag(
+    node: GrammarNodeData,
+    parent: GrammarNodeData | null,
+    isPivotalCategory: boolean,
+): number {
     let edits = 0;
 
-    // Process children first (bottom-up can sometimes be safer, but top-down is fine here)
-    if (node.children && Array.isArray(node.children)) {
+    if (Array.isArray(node.children)) {
         for (const child of node.children) {
             edits += traverseAndTag(child, node, isPivotalCategory);
         }
     }
 
-    if ((node.role === 'Topic' || node.role === 'Subject') && !node.semanticRole) {
-        const subRole = node.subRole || '';
-        
-        // Skip structural topics
-        const isConditional = subRole.includes('conditional');
-        const isCorrelative = subRole.includes('correlative');
-        const isSerialVerb = subRole.includes('serial verb') || subRole.includes('clause 1');
-        const isLian = subRole.includes('lian') || subRole.includes('连');
-        const isSituational = subRole.includes('situational frame');
-        const isTimeLocation = subRole === 'time' || subRole === 'location';
-
-        if (isConditional || isCorrelative || isSerialVerb || isLian || isSituational || isTimeLocation) {
+    if ((node.role === 'Topic' || node.role === 'Subject' || node.role === 'Pivot') && !node.semanticRole) {
+        // Skip clausal/branching propositional topics that have clausal children
+        if (node.children?.some(c => c.role === 'Head Verb' || c.role === 'Comment' || c.role === 'Verb Phrase')) {
             return edits;
         }
 
-        // Find the verb in subsequent siblings
+        const subRole = node.subRole ?? '';
+        const isStructural =
+            subRole.includes('conditional') ||
+            subRole.includes('correlative') ||
+            subRole.includes('serial verb') ||
+            subRole.includes('clause') ||
+            subRole.includes('lian') ||
+            subRole.includes('连') ||
+            subRole.includes('situational frame') ||
+            subRole === 'time' ||
+            subRole === 'location';
+
+        if (isStructural) {
+            return edits;
+        }
+
         let headVerb = '';
         let hasCopula = false;
 
-        if (parent && parent.children) {
+        if (parent?.children) {
             const myIndex = parent.children.indexOf(node);
             for (let i = myIndex + 1; i < parent.children.length; i++) {
-                const sibling = parent.children[i];
-                const verbInfo = findFirstVerb(sibling);
+                const verbInfo = findFirstVerb(parent.children[i]);
                 if (verbInfo) {
                     headVerb = verbInfo.verbText;
                     hasCopula = verbInfo.isCopula;
@@ -84,59 +98,55 @@ function traverseAndTag(node: any, parent: any | null, isPivotalCategory: boolea
             }
         }
 
-        let role = 'Agent'; // default
-
-        const isPivot = subRole.includes('pivot');
+        let role: SemanticRole | null = null;
+        const isPivot = subRole.includes('pivot') || node.role === 'Pivot';
 
         if (isPivot) {
-            role = 'Agent'; // Pivots usually do the next action
-        } else if (isPivotalCategory && !isPivot && headVerb && CAUSER_VERBS.some(v => headVerb.includes(v))) {
-            role = 'Causer'; // Outer topic in pivotal is Causer
+            role = 'Agent';
+        } else if (isPivotalCategory && headVerb && CAUSER_VERBS.some(v => headVerb.includes(v))) {
+            role = 'Causer';
         } else if (headVerb && EXPERIENCER_VERBS.some(v => headVerb.includes(v))) {
             role = 'Experiencer';
         } else if (hasCopula) {
-            role = 'Theme'; // Copula describes Theme
-        } else if (['很', '太', '非常', '真', '挺', '不'].some(w => headVerb.includes(w))) {
-            // Very rudimentary check for stative adjectival verbs
             role = 'Theme';
         }
 
-        node.semanticRole = role;
-        edits++;
-    } else if (node.role === 'Object' && !node.semanticRole) {
-        node.semanticRole = 'Patient';
-        edits++;
+        if (role !== null) {
+            node.semanticRole = role;
+            edits++;
+        }
     }
 
     return edits;
 }
 
-for (const file of filesToProcess) {
-    const filePath = path.resolve(file);
+for (const relFile of filesToProcess) {
+    const filePath = path.resolve(REPO_ROOT, relFile);
     if (!fs.existsSync(filePath)) {
-        console.warn(`File not found: ${file}`);
+        console.warn(`File not found: ${relFile}`);
         continue;
     }
 
-    const content = fs.readFileSync(filePath, 'utf8');
-    const sentences = JSON.parse(content);
+    const sentences = JSON.parse(fs.readFileSync(filePath, 'utf8')) as SentenceData[];
     let fileEdits = 0;
 
     for (const sentence of sentences) {
-        const isPivotal = sentence.category && sentence.category.includes('Pivotal');
+        const isPivotal = Boolean(sentence.category && sentence.category.includes('Pivotal'));
         if (sentence.tree) {
             fileEdits += traverseAndTag(sentence.tree, null, isPivotal);
         }
     }
 
-    if (fileEdits > 0) {
-        // Write back with exact 2-space indentation
+    if (fileEdits > 0 && shouldWrite) {
         fs.writeFileSync(filePath, JSON.stringify(sentences, null, 2) + '\n');
-        console.log(`${file}: ${fileEdits} nodes tagged`);
-        totalEdits += fileEdits;
+        console.log(`${relFile}: ${fileEdits} nodes tagged and saved (--write)`);
     } else {
-        console.log(`${file}: 0 nodes tagged (already fully tagged or no matches)`);
+        const modeNote = shouldWrite ? 'saved' : 'dry-run only; pass --write to save';
+        console.log(`${relFile}: ${fileEdits} high-confidence candidate(s) (${modeNote})`);
     }
+    totalCandidates += fileEdits;
 }
 
-console.log(`\nTotal: ${totalEdits} nodes newly tagged with semantic roles.`);
+console.log(
+    `\nTotal: ${totalCandidates} high-confidence semantic role candidate(s) (${shouldWrite ? 'written' : 'dry-run; no files modified'}).`,
+);

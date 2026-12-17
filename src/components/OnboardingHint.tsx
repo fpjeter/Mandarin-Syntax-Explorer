@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { i18n } from '../i18n/strings';
 
 /**
  * First-visit onboarding hint for mobile users.
@@ -8,13 +10,12 @@ import { X } from 'lucide-react';
  */
 export const OnboardingHint: React.FC = () => {
     const [show, setShow] = useState(false);
+    const { language } = useLanguage();
 
     useEffect(() => {
-        // Only show on touch devices, and only once per device
         const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
         const alreadySeen = localStorage.getItem('onboardingSeen');
         if (isTouchDevice && !alreadySeen) {
-            // Small delay so the tree renders first
             const showTimer = setTimeout(() => setShow(true), 800);
             return () => clearTimeout(showTimer);
         }
@@ -38,28 +39,36 @@ export const OnboardingHint: React.FC = () => {
 
     return (
         <div
-            className="absolute inset-x-4 bottom-16 z-30 pointer-events-auto animate-in fade-in slide-in-from-bottom-4 duration-500"
+            role="status"
+            aria-live="polite"
+            className="absolute inset-x-4 bottom-16 z-30 pointer-events-auto animate-pop-up"
             onClick={dismiss}
         >
             <div className="glass-panel rounded-2xl border border-slate-600/50 px-4 py-3 shadow-2xl relative">
                 <button
-                    onClick={dismiss}
-                    className="absolute top-2 right-2 text-slate-500 hover:text-slate-300 transition-colors"
+                    type="button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        dismiss();
+                    }}
+                    aria-label={i18n.CLOSE_ONBOARDING[language]}
+                    title={i18n.CLOSE_ONBOARDING[language]}
+                    className="absolute top-1.5 right-1.5 p-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition-colors"
                 >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="w-4 h-4" />
                 </button>
-                <div className="flex flex-col gap-1.5 text-[11px] text-slate-300 font-medium pr-4">
+                <div className="flex flex-col gap-1.5 text-[11px] text-slate-200 font-medium pr-6">
                     <div className="flex items-center gap-2">
-                        <span className="text-base">👆</span>
-                        <span>Tap nodes to dig deeper · Tap roles for definitions</span>
+                        <span className="text-base" aria-hidden="true">👆</span>
+                        <span>{i18n.ONBOARDING_TAP[language]}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <span className="text-base">👌</span>
-                        <span>Pinch to zoom · Drag to pan the tree</span>
+                        <span className="text-base" aria-hidden="true">👌</span>
+                        <span>{i18n.ONBOARDING_PINCH[language]}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <span className="text-base">◀▶</span>
-                        <span>Use arrows to browse sentences in each category</span>
+                        <span className="text-base" aria-hidden="true">↔️</span>
+                        <span>{i18n.ONBOARDING_SWIPE[language]}</span>
                     </div>
                 </div>
             </div>

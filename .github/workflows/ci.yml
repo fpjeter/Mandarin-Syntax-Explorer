@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ "main" ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -18,6 +22,7 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: 22
+        cache: 'npm'
 
     - name: Install Dependencies
       run: npm ci
@@ -25,8 +30,14 @@ jobs:
     - name: Run QA Validation
       run: npm run qa
 
+    - name: Run TypeScript Typecheck
+      run: npm run typecheck
+
     - name: Run ESLint
       run: npm run lint
+
+    - name: Run Automated Tests
+      run: npm test
 
     - name: Build Application
       run: npm run build

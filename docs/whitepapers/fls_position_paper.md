@@ -70,7 +70,7 @@ Our ghost nodes (`isDropped: true`) are structurally mandatory null positions.
 > **Modeling Decision: 被 as Head Verb**
 >
 > **The case against (linguistic reality):**
-> Modern consensus (Shi Yuzhi, 2004; Peyraube, 1996; et al.) holds that 被 has **grammaticalized** from a full lexical verb ("to suffer / to be covered by") into a preposition or passive marker. The evidence is clear:
+> Modern consensus (Shi, 2002; Peyraube, 1996; Huang, Li & Simpson, 2009; Bisang, 2020) holds that 被 has **grammaticalized** from a full lexical verb ("to suffer / to be covered by") into a passive functional head or preposition. The evidence is clear:
 > - 被 cannot stand alone as a predicate. 我让 ("I yield") is valid; 我被 is meaningless.
 > - 被 carries no independent lexical meaning in modern usage. It functions purely as a structural signal.
 > - In agentless passives (钱包被偷了), there is no agent NP between 被 and the verb. Forcing a ghost node into the "empty agent" slot props up a structural model rather than reflecting native speaker intuition.
@@ -109,7 +109,7 @@ By treating the object slot as a "Situation Container" (`Embedded Clause`), we e
 >
 > 把+NP functions as a **pre-verbal adjunct** — structurally parallel to other adverbial phrases like 在厨房里 (location), 用爪子 (instrument), and 不小心 (manner). All are siblings modifying the main VP. The main verb of a 把 sentence is the action verb (打碎), not 把 itself.
 >
-> **Our decision:** The FLS maps 把 as an `Adjunct (disposal marker)` containing a `Head Verb: 把` + `Object: NP`. The main `Verb Phrase` remains a sibling of the 把-adjunct inside the Comment, preserving the VP as the true predicate. This aligns with mainstream Chinese grammar (Lü Shuxiang, 1980; Zhu Dexi, 1982) and pedagogical grammars (HSK, NPCR), which classify 把 as a preposition/coverb.
+> **Our decision:** The FLS maps 把 as an `Adjunct (disposal marker)` containing a `Preposition: 把` + `Object: NP`. The main `Verb Phrase` remains a sibling of the 把-adjunct inside the Comment, preserving the VP as the true predicate. This aligns with mainstream Chinese grammar (Lü Shuxiang, 1980; Zhu Dexi, 1982) and pedagogical grammars (HSK, NPCR), which classify 把 as a preposition/coverb.
 >
 > **Amendment note (2026-04-25):** An earlier version of this paper incorrectly included 把 in the §2.5 template unification with 被/让/叫. This was an overextension of the Recursive Situational Object principle. The surface syntax `NP₁ + marker + NP₂ + VP` is shared, but the semantics are fundamentally different: 被/让/叫 introduce new actors; 把 does not. Template unification applies only to situation-taking verbs that open genuine embedded events.
 
@@ -146,7 +146,7 @@ By establishing the $T+C$ unit as the universal building block, we see that comp
 
 ## 5. FLS as an Internal Structural Engine (Pedagogical Boundary)
 
-Per the latest pedagogical guidelines (`explanations_pedagogy.md`), it is critical to formalize that the **Fractal Logic Stream (FLS)** theory serves *exclusively* as our backend structural parsing engine. The FLS ensures our Abstract Syntax Trees (ASTs) are mathematically consistent. 
+Per our pedagogical guidelines (`docs/whitepapers/pedagogical_position_paper.md`), it is critical to formalize that the **Fractal Logic Stream (FLS)** theory serves *exclusively* as our backend structural parsing engine. The FLS ensures our Abstract Syntax Trees (ASTs) are mathematically consistent. 
 
 However, this strict theoretical framework must **never** bleed into the learner-facing UI. 
 - Internal architectural constants such as "Situation-Taking Verb", "Identity Subscription", and "Occupied Silence" are explicitly **banned** from the app's `explanation` strings.
@@ -161,7 +161,8 @@ The role of the Linguistics Specialist is to act as the silent structural archit
 ### Modern Chinese Linguistics
 
 - Chao, Y.R. (1968). *A Grammar of Spoken Chinese*. Berkeley: University of California Press.
-- Fisac, T. & Moratto, R. (Eds.). (2024). *Pedagogical Grammar of Chinese: Topic-Comment Approaches*. London: Routledge. — Pedagogical topic-comment framework aligning with our §5 principle of keeping FLS behind the interface.
+- Fisac, T. & Moratto, R. (2024). *Fundamental Structures of the Chinese Language: Topic-Comment and Other Key Structures*. London: Routledge. — Pedagogical topic-comment framework aligning with our §5 principle of keeping FLS behind the interface.
+- Huang, C.-T.J., Li, Y.-H.A. & Simpson, A. (2009). *The Syntax of Chinese*. Cambridge: Cambridge University Press. — Standard generative reference monograph on modern Mandarin syntax (*bǎ*, *bèi*, complements, and topic/focus).
 - Huang, Chu-Ren & Dingxu Shi (Eds.). (2016). *A Reference Grammar of Chinese*. Cambridge: Cambridge University Press. — Comprehensive modern reference grammar; corroborates synchronic category analyses across §2.5–§2.7.
 - Li, C.N. & Thompson, S.A. (1981). *Mandarin Chinese: A Functional Reference Grammar*. Berkeley: University of California Press.
 - Liu Yuehua 刘月华 et al. (2001). *实用现代汉语语法* [Practical Modern Chinese Grammar]. Beijing: Commercial Press.
@@ -171,8 +172,9 @@ The role of the Linguistics Specialist is to act as the silent structural archit
 
 ### Classical Chinese & Historical Syntax
 
-- Bisang, W. (2020). *Grammaticalization in Chinese: A Cross-Linguistic Perspective*. Oxford: Oxford University Press. — Updates Peyraube (1996) on 被 grammaticalization continuum referenced in §2.5.
+- Bisang, W. (2020). "Grammaticalization in Chinese — A Cross-Linguistic Perspective." In J.Z. Xing (Ed.), *A Typological Approach to Grammaticalization and Lexicalization: East Meets West* (pp. 17–54). Berlin: De Gruyter Mouton. — Updates Peyraube (1996) on the 被 grammaticalization continuum referenced in §2.5.
 - Peyraube, A. (1996). "Recent Issues in Chinese Historical Syntax." In C.-T.J. Huang & Y.-H.A. Li (Eds.), *New Horizons in Chinese Linguistics* (pp. 161–213). Dordrecht: Kluwer.
+- Shi, Yuzhi (2002). *The Establishment of Modern Chinese Grammar: The Formation of the Resultative Construction and Its Effects*. Amsterdam: John Benjamins. — Historical grammaticalization analysis of disposal, passive, and resultative structures.
 
 ### General Linguistics / Typology
 

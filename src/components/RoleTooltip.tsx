@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useId } from 'react';
 import { createPortal } from 'react-dom';
 import type { GrammarRole } from '../types/grammar';
 import { glossary } from '../data/glossary';
@@ -7,14 +7,13 @@ import { useIsClassical } from '../contexts/AppModeContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { resolveGlossaryEntry } from '../i18n/strings';
 
-// ── Shared mousemove listener ────────────────────────────────────────────────
+// ── Shared mousemove listener (throttled via requestAnimationFrame) ──────────
 // A single document-level listener checks all registered tooltips. When
 // multiple overlapping triggers are hovered (e.g. a badge inside a node),
 // only the *innermost* (smallest-area) one fires — "innermost wins."
 //
 // On touch-primary devices (phones, tablets) this listener is completely
-// skipped — tooltips only appear via long-press. The CSS (hover: hover)
-// media query reliably detects whether the device supports real hover.
+// skipped — tooltips appear via long-press or keyboard focus.
 
 type TooltipRegistration = {
     el: HTMLElement;
@@ -24,13 +23,16 @@ type TooltipRegistration = {
 
 const activeTooltips = new Set<TooltipRegistration>();
 let listenerRegistered = false;
+let rafId: number | null = null;
+let latestMouseEvent: MouseEvent | null = null;
 
 /** true only on devices with a real hover capability (mouse / trackpad) */
-const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+const canHover = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover)').matches;
 
-function handleSharedMouseMove(e: MouseEvent) {
-    // Touch-primary devices: never show tooltips via mousemove
-    if (!canHover) return;
+function processSharedMouseMove() {
+    rafId = null;
+    const e = latestMouseEvent;
+    if (!e || !canHover) return;
 
     // Collect all tooltips the cursor is inside of
     const hits: { entry: TooltipRegistration; rect: DOMRect; area: number }[] = [];
@@ -61,6 +63,14 @@ function handleSharedMouseMove(e: MouseEvent) {
     }
 }
 
+function handleSharedMouseMove(e: MouseEvent) {
+    if (!canHover) return;
+    latestMouseEvent = e;
+    if (rafId === null) {
+        rafId = requestAnimationFrame(processSharedMouseMove);
+    }
+}
+
 function registerTooltip(entry: TooltipRegistration) {
     activeTooltips.add(entry);
     if (!listenerRegistered) {
@@ -72,6 +82,11 @@ function registerTooltip(entry: TooltipRegistration) {
         if (activeTooltips.size === 0 && listenerRegistered) {
             document.removeEventListener('mousemove', handleSharedMouseMove);
             listenerRegistered = false;
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            latestMouseEvent = null;
         }
     };
 }
@@ -80,7 +95,17 @@ function registerTooltip(entry: TooltipRegistration) {
 
 const TOOLTIP_MARGIN = 8; // px from viewport edge
 
-function TooltipPopup({ pos, headline, detail }: { pos: { x: number; y: number }; headline: string; detail: string }) {
+function TooltipPopup({
+    id,
+    pos,
+    headline,
+    detail,
+}: {
+    id: string;
+    pos: { x: number; y: number };
+    headline: string;
+    detail: string;
+}) {
     const ref = useRef<HTMLDivElement>(null);
     const [adjusted, setAdjusted] = useState<{
         left: number; top: number; flipped: boolean; caretLeft: number;
@@ -110,6 +135,7 @@ function TooltipPopup({ pos, headline, detail }: { pos: { x: number; y: number }
 
     return createPortal(
         <div
+            id={id}
             ref={ref}
             role="tooltip"
             style={{
@@ -121,12 +147,7 @@ function TooltipPopup({ pos, headline, detail }: { pos: { x: number; y: number }
                 pointerEvents: 'none',
                 opacity: adjusted ? 1 : 0,
             }}
-            className={`
-                w-52 rounded-xl px-3 py-2.5
-                bg-slate-800/95 border border-slate-600/60
-                shadow-[0_8px_32px_rgba(0,0,0,0.65)]
-                transition-opacity duration-75
-            `}
+            className="w-56 rounded-xl px-3 py-2.5 bg-slate-800/95 border border-slate-600/60 shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-opacity duration-75"
         >
             <p className="text-[11px] font-bold text-slate-100 mb-0.5 leading-tight">
                 {headline}
@@ -142,9 +163,7 @@ function TooltipPopup({ pos, headline, detail }: { pos: { x: number; y: number }
                     }`}
                 style={{
                     left: adjusted ? `${adjusted.caretLeft}px` : '50%',
-                    transform: adjusted
-                        ? 'translateX(-50%) rotate(45deg)'
-                        : 'translateX(-50%) rotate(45deg)',
+                    transform: 'translateX(-50%) rotate(45deg)',
                 }}
             />
         </div>,
@@ -153,8 +172,8 @@ function TooltipPopup({ pos, headline, detail }: { pos: { x: number; y: number }
 }
 
 // ── Generic HoverTooltip ─────────────────────────────────────────────────────
-// Wraps any element. On hover shows a tooltip with the given headline/detail.
-// Uses the shared mousemove listener so it works inside React Flow nodes.
+// Wraps any element. Shows a tooltip on pointer hover, touch long-press, or
+// keyboard focus, and dismisses on Escape, blur, or pointer exit.
 
 interface HoverTooltipProps {
     headline: string;
@@ -162,14 +181,40 @@ interface HoverTooltipProps {
     /** 'div' for block wrappers, 'span' for inline. Default: 'div' */
     as?: 'div' | 'span';
     className?: string;
+    /** Optional tabIndex so inline badge/subRole pills are keyboard-focusable */
+    tabIndex?: number;
+    /** When true, also listens for keyboard focus on an enclosing `.react-flow__node` wrapper */
+    trackFlowNodeFocus?: boolean;
     children: React.ReactNode;
 }
 
-export const HoverTooltip: React.FC<HoverTooltipProps> = ({ headline, detail, as: Tag = 'div', className, children }) => {
+export const HoverTooltip: React.FC<HoverTooltipProps> = ({
+    headline,
+    detail,
+    as: Tag = 'div',
+    className,
+    tabIndex,
+    trackFlowNodeFocus = false,
+    children,
+}) => {
+    const tooltipId = useId();
     const triggerRef = useRef<HTMLElement>(null);
     const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
     const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const longPressFired = useRef(false);
+    const lastPointerDownAt = useRef<number>(0);
+
+    const showFromElement = useCallback((el: HTMLElement) => {
+        const rect = el.getBoundingClientRect();
+        setPos(prev => {
+            const nextX = rect.left + rect.width / 2;
+            const nextY = rect.top;
+            if (prev && Math.abs(prev.x - nextX) < 0.5 && Math.abs(prev.y - nextY) < 0.5) {
+                return prev;
+            }
+            return { x: nextX, y: nextY };
+        });
+    }, []);
 
     useEffect(() => {
         const el = triggerRef.current;
@@ -178,15 +223,88 @@ export const HoverTooltip: React.FC<HoverTooltipProps> = ({ headline, detail, as
         const registration: TooltipRegistration = {
             el,
             onInside: (rect: DOMRect) => {
-                setPos({ x: rect.left + rect.width / 2, y: rect.top });
+                setPos(prev => {
+                    const nextX = rect.left + rect.width / 2;
+                    const nextY = rect.top;
+                    if (prev && Math.abs(prev.x - nextX) < 0.5 && Math.abs(prev.y - nextY) < 0.5) {
+                        return prev;
+                    }
+                    return { x: nextX, y: nextY };
+                });
             },
             onOutside: () => {
-                setPos(null);
+                setPos(prev => (prev === null ? null : null));
             },
         };
 
         return registerTooltip(registration);
     }, [headline, detail]);
+
+    // Dismiss active tooltip on Escape (WCAG 2.1 SC 1.4.13)
+    useEffect(() => {
+        if (!pos) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setPos(null);
+            }
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [pos]);
+
+    // Track focus on parent `.react-flow__node` wrapper when wrapping a custom React Flow node
+    useEffect(() => {
+        if (!trackFlowNodeFocus) return;
+        const el = triggerRef.current;
+        const flowNode = el?.closest('.react-flow__node') as HTMLElement | null;
+        if (!el || !flowNode) return;
+
+        const onFlowPointerDown = () => {
+            lastPointerDownAt.current = Date.now();
+        };
+        const onFlowFocus = (e: FocusEvent) => {
+            if (e.target !== flowNode) return;
+            // Only show on keyboard focus (not pointer click focus)
+            if (Date.now() - lastPointerDownAt.current < 350) return;
+            showFromElement(el);
+        };
+        const onFlowBlur = (e: FocusEvent) => {
+            const next = e.relatedTarget as Node | null;
+            if (next && flowNode.contains(next)) return;
+            setPos(null);
+        };
+
+        flowNode.addEventListener('pointerdown', onFlowPointerDown, true);
+        flowNode.addEventListener('mousedown', onFlowPointerDown, true);
+        flowNode.addEventListener('focus', onFlowFocus);
+        flowNode.addEventListener('blur', onFlowBlur);
+        return () => {
+            flowNode.removeEventListener('pointerdown', onFlowPointerDown, true);
+            flowNode.removeEventListener('mousedown', onFlowPointerDown, true);
+            flowNode.removeEventListener('focus', onFlowFocus);
+            flowNode.removeEventListener('blur', onFlowBlur);
+        };
+    }, [trackFlowNodeFocus, showFromElement]);
+
+    // ── Keyboard focus / blur on trigger itself ──────────────────────────────
+    const handleMouseDown = useCallback(() => {
+        lastPointerDownAt.current = Date.now();
+    }, []);
+
+    const handleFocus = useCallback((e: React.FocusEvent<HTMLElement>) => {
+        const el = triggerRef.current;
+        if (!el) return;
+        // Only trigger when this element itself receives keyboard focus (avoid bubbling from inner child tooltips)
+        if (e.target !== el) return;
+        if (Date.now() - lastPointerDownAt.current < 350) return;
+        showFromElement(el);
+    }, [showFromElement]);
+
+    const handleBlur = useCallback((e: React.FocusEvent<HTMLElement>) => {
+        const el = triggerRef.current;
+        if (el && e.relatedTarget && el.contains(e.relatedTarget as Node)) return;
+        setPos(null);
+    }, []);
 
     // ── Long-press for mobile ────────────────────────────────────────────────
     const cancelLongPress = () => {
@@ -199,47 +317,41 @@ export const HoverTooltip: React.FC<HoverTooltipProps> = ({ headline, detail, as
     const touchOrigin = useRef<{ x: number; y: number } | null>(null);
 
     const handleTouchStart = (e: React.TouchEvent) => {
+        lastPointerDownAt.current = Date.now();
         longPressFired.current = false;
         cancelLongPress();
         touchOrigin.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
         longPressTimer.current = setTimeout(() => {
             const el = triggerRef.current;
             if (!el) return;
-            const rect = el.getBoundingClientRect();
-            setPos({ x: rect.left + rect.width / 2, y: rect.top });
+            showFromElement(el);
             longPressFired.current = true;
 
-            // Dismiss on next touch anywhere
             const dismiss = () => {
                 setPos(null);
                 document.removeEventListener('touchstart', dismiss);
             };
-            // Use setTimeout to avoid catching the current touch event
             setTimeout(() => document.addEventListener('touchstart', dismiss, { once: true }), 0);
         }, 500);
     };
 
     const handleTouchEnd = useCallback((e: React.TouchEvent) => {
         cancelLongPress();
-        // If long-press fired, prevent the tap from also triggering expand/collapse
         if (longPressFired.current) {
             e.preventDefault();
             e.stopPropagation();
         }
     }, []);
 
-    // Only cancel long-press if finger moves more than 10px (allows natural tremor)
     const handleTouchMove = useCallback((e: React.TouchEvent) => {
         if (!touchOrigin.current) return;
         const dx = e.touches[0].clientX - touchOrigin.current.x;
         const dy = e.touches[0].clientY - touchOrigin.current.y;
-        if (dx * dx + dy * dy > 100) { // 10px radius
+        if (dx * dx + dy * dy > 100) {
             cancelLongPress();
         }
     }, []);
 
-    // Always prevent native context menu on tooltip triggers — the browser's
-    // default long-press context menu (~500ms) would otherwise steal the gesture.
     const handleContextMenu = useCallback((e: React.MouseEvent) => {
         e.preventDefault();
     }, []);
@@ -248,8 +360,13 @@ export const HoverTooltip: React.FC<HoverTooltipProps> = ({ headline, detail, as
         <>
             <Tag
                 ref={triggerRef as React.RefObject<HTMLDivElement & HTMLSpanElement>}
+                tabIndex={tabIndex}
+                aria-describedby={pos ? tooltipId : undefined}
                 className={className ?? 'cursor-help'}
                 style={{ pointerEvents: 'all', WebkitTouchCallout: 'none', WebkitUserSelect: 'none', userSelect: 'none' } as React.CSSProperties}
+                onMouseDown={handleMouseDown}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
                 onTouchMove={handleTouchMove}
@@ -259,7 +376,7 @@ export const HoverTooltip: React.FC<HoverTooltipProps> = ({ headline, detail, as
                 {children}
             </Tag>
 
-            {pos && <TooltipPopup pos={pos} headline={headline} detail={detail} />}
+            {pos && <TooltipPopup id={tooltipId} pos={pos} headline={headline} detail={detail} />}
         </>
     );
 };
@@ -269,10 +386,18 @@ export const HoverTooltip: React.FC<HoverTooltipProps> = ({ headline, detail, as
 
 interface RoleTooltipProps {
     role: GrammarRole;
+    /** Set true when wrapping a React Flow custom node so Tab onto `.react-flow__node` opens the tooltip */
+    trackFlowNodeFocus?: boolean;
+    tabIndex?: number;
     children: React.ReactNode;
 }
 
-export const RoleTooltip: React.FC<RoleTooltipProps> = ({ role, children }) => {
+export const RoleTooltip: React.FC<RoleTooltipProps> = ({
+    role,
+    trackFlowNodeFocus = false,
+    tabIndex,
+    children,
+}) => {
     const isClassical = useIsClassical();
     const { language } = useLanguage();
     const entry = (isClassical ? classicalGlossary : glossary)[role];
@@ -280,7 +405,12 @@ export const RoleTooltip: React.FC<RoleTooltipProps> = ({ role, children }) => {
     const resolved = resolveGlossaryEntry(entry, language);
 
     return (
-        <HoverTooltip headline={resolved.headline} detail={resolved.detail}>
+        <HoverTooltip
+            headline={resolved.headline}
+            detail={resolved.detail}
+            trackFlowNodeFocus={trackFlowNodeFocus}
+            tabIndex={tabIndex}
+        >
             {children}
         </HoverTooltip>
     );

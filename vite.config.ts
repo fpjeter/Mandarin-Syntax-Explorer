@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -8,25 +8,28 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    include: ['src/__tests__/**/*.test.{ts,tsx}'],
+  },
   build: {
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // Data chunks — lazy-loaded sentence datasets
-          if (id.includes('data/sentences') && !id.includes('classical') && !id.includes('sentenceLoader')) {
-            return 'data-modern';
-          }
-          if (id.includes('data/classicalSentences')) {
-            return 'data-classical';
-          }
+          const normalizedId = id.replace(/\\/g, '/');
           // Vendor chunks — cached separately, change infrequently
-          if (id.includes('node_modules/@xyflow') || id.includes('node_modules\\\\@xyflow')) {
+          if (normalizedId.includes('/node_modules/@xyflow/')) {
             return 'vendor-xyflow';
           }
-          if (id.includes('node_modules/framer-motion') || id.includes('node_modules\\\\framer-motion')) {
+          if (normalizedId.includes('/node_modules/framer-motion/')) {
             return 'vendor-motion';
           }
-          if (id.includes('node_modules/react-dom') || id.includes('node_modules\\\\react-dom')) {
+          if (
+            normalizedId.includes('/node_modules/react/') ||
+            normalizedId.includes('/node_modules/react-dom/') ||
+            normalizedId.includes('/node_modules/scheduler/')
+          ) {
             return 'vendor-react';
           }
         },

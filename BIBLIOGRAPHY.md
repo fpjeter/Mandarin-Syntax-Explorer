@@ -10,6 +10,8 @@ Chao, Y.R. (1968). *A Grammar of Spoken Chinese*. Berkeley: University of Califo
 
 Huang, Chu-Ren & Dingxu Shi (Eds.). (2016). *A Reference Grammar of Chinese*. Cambridge: Cambridge University Press.
 
+Huang, C.-T.J., Li, Y.-H.A. & Simpson, A. (2009). *The Syntax of Chinese*. Cambridge: Cambridge University Press.
+
 Li, C.N. & Thompson, S.A. (1981). *Mandarin Chinese: A Functional Reference Grammar*. Berkeley: University of California Press.
 
 Liu Yuehua 刘月华 et al. (2001). *实用现代汉语语法* [Practical Modern Chinese Grammar]. Beijing: Commercial Press.
@@ -33,6 +35,8 @@ Meisterernst, B. (Ed.). (2016). *New Aspects of Classical Chinese Grammar*. Wies
 Peyraube, A. (1996). "Recent Issues in Chinese Historical Syntax." In C.-T.J. Huang & Y.-H.A. Li (Eds.), *New Horizons in Chinese Linguistics* (pp. 161–213). Dordrecht: Kluwer.
 
 Pulleyblank, E.G. (1995). *Outline of Classical Chinese Grammar*. Vancouver: UBC Press.
+
+Shi, Yuzhi (2002). *The Establishment of Modern Chinese Grammar: The Formation of the Resultative Construction and Its Effects*. Amsterdam: John Benjamins.
 
 Wang Li 王力 (1962–1964). *古代汉语* [Ancient Chinese]. 4 vols. Beijing: Zhonghua Book Company.
 

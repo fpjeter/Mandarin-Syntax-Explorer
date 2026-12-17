@@ -208,8 +208,8 @@ export const FULL_CATEGORY_EXPLANATIONS: Record<SentenceCategory, BilingualStrin
         zh: '**连……都**和**连……也**通过用"连"把最极端或最出人意料的事物提前，再用"都"或"也"加强，来表达"连……都……"。"连小孩都知道"="连小孩子都知道"。隐含的逻辑是：如果连最极端的情况都成立，其他的就更不用说了。',
     },
     'Discourse Context (跨句语境)': {
-        en: 'Mandarin is very comfortable leaving out information that the listener can infer from context. If the previous sentence already named the subject, the next sentence can drop it entirely. The tree visualization uses **Ghost Nodes** to show where these omitted words would go, and red arcs to trace what they refer back to.',
-        zh: '中文非常习惯省略听话人能从上下文推知的信息。如果前一句已经说明了主语，下一句就可以完全省略。语法树用**幽灵节点**来标示这些被省略的词原本所在的位置，用红色弧线追溯它们指代的对象。',
+        en: 'Mandarin is very comfortable leaving out information that the listener can infer from context. If the previous sentence already named the subject, the next sentence can drop it entirely. The tree visualization uses **Ghost Nodes** to show where these omitted words would go, with interactive co-reference highlighting when you hover or long-press a ghost node and its antecedent.',
+        zh: '中文非常习惯省略听话人能从上下文推知的信息。如果前一句已经说明了主语，下一句就可以完全省略。语法树用**幽灵节点**来标示这些被省略的词原本所在的位置，并在悬停或长按时通过共指高亮将它与先行词联动标出。',
     },
     'Existential / Locative (存现句)': {
         en: 'When you want to talk about something existing, appearing, or disappearing at a location, Mandarin puts the location first. The place acts as the Topic to set the scene. Then comes the verb, and finally the object that exists or arrives there. "On the wall hangs a picture" (墙上挂着一幅画) is a classic example: you first establish the location, then reveal what is happening there.',

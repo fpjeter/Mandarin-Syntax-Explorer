@@ -18,7 +18,7 @@
         {
           "id": "cc1-clause1",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc1-c1-v1",
@@ -61,7 +61,6 @@
             {
               "id": "cc1-c1-obj",
               "role": "Object",
-              "subRole": "anaphoric pronoun",
               "text": {
                 "hanzi": "之",
                 "pinyin": "zhī",
@@ -109,7 +108,7 @@
             {
               "id": "cc1-c2-hu",
               "role": "Particle",
-              "subRole": "interrogative (rhetorical)",
+              "subRole": "question particle",
               "text": {
                 "hanzi": "乎",
                 "pinyin": "hū",
@@ -122,7 +121,8 @@
     },
     "relatedIds": [
       "cc27",
-      "cc9"
+      "cc9",
+      "cc54"
     ]
   },
   {
@@ -134,8 +134,8 @@
     "pinyin": "Zhī zhī zhě bù rú hào zhī zhě, hào zhī zhě bù rú lè zhī zhě.",
     "translation": "One who knows it is not as good as one who loves it; one who loves it is not as good as one who delights in it.",
     "explanation": {
-      "en": "Confucius argues that **genuine engagement** surpasses mere knowledge: loving what you study is better than simply knowing it, and finding joy in it is the highest form of mastery. The progression from knowing → loving → delighting maps out a hierarchy of learning that remains influential in Chinese pedagogy today. *Grammatically,* the sentence showcases the classical **者** (zhě) nominalizer, which turns a verb phrase into \"the one who [verb]s.\" The **不如** comparative pattern (\"is not as good as\") builds a rising chain, and each clause follows the same template: **[verb] 之 者 不如 [verb] 之 者**. The **之** (zhī) in each phrase is an object pronoun (\"it\"), placed between the verb and 者. This repetitive parallel structure is a hallmark of classical rhetoric: it builds rhythm and emphasis while making the grammar crystal clear. In the tree, each comparison tier is wrapped in an **Embedded Clause** node — a mini-sentence nested inside the larger parallel frame.",
-      "zh": "孔子论述了三个层次的递进：**知之者**（知道它的人）不如**好之者**（爱好它的人），好之者不如**乐之者**（以之为乐的人）。**者**是文言代词，相当于\"……的人\"。**不如**表示\"比不上\"。三个**之**字都指前文提到的某种学问或技艺。孔子用递进式排比说明：真正的精通不在于头脑里知道多少，而在于内心是否真正热爱。在树中，每个比较层级都被包裹在**嵌入从句**（Embedded Clause）节点中——嵌套在更大并列框架里的小句子。"
+      "en": "Confucius argues that **genuine engagement** surpasses mere knowledge: loving what you study is better than simply knowing it, and finding joy in it is the highest form of mastery. The progression from knowing → loving → delighting maps out a hierarchy of learning that remains influential in Chinese pedagogy today. *Grammatically,* the sentence showcases the classical **者** (zhě) nominalizer, which turns a verb phrase into \"the one who [verb]s.\" The **不如** comparative pattern (\"is not as good as\") builds a rising chain, and each clause follows the same template: **[verb] 之 者 不如 [verb] 之 者**. The **之** (zhī) in each phrase is an object pronoun (\"it\"), placed between the verb and 者. This repetitive parallel structure is a hallmark of classical rhetoric: it builds rhythm and emphasis while making the grammar crystal clear. In the tree, each comparison tier is wrapped in an **Embedded Clause** node — a mini-sentence nested inside the larger parallel frame. Notice also **樂** in **樂之者**: an adjective/intransitive root used transitively in **putative usage** (意動用法, \"to find joy in it / consider it joyful\").",
+      "zh": "孔子论述了三个层次的递进：**知之者**（知道它的人）不如**好之者**（爱好它的人），好之者不如**乐之者**（以之为乐的人）。**者**是文言代词，相当于\"……的人\"。**不如**表示\"比不上\"。三个**之**字都指前文提到的某种学问或技艺。孔子用递进式排比说明：真正的精通不在于头脑里知道多少，而在于内心是否真正热爱。在树中，每个比较层级都被包裹在**嵌入从句**（Embedded Clause）节点中——嵌套在更大并列框架里的小句子。 此外，**樂之者**中的**樂**是典型的**意动用法**（以之为乐、感到它快乐）。"
     },
     "tree": {
       "id": "cc2-root",
@@ -152,7 +152,7 @@
                 {
                   "id": "cc2-c1-subj",
                   "role": "Subject",
-                  "subRole": "者-nominalization",
+                  "subRole": "nominalization",
                   "children": [
                     {
                       "id": "cc2-c1-subj-v",
@@ -171,7 +171,7 @@
                         "pinyin": "zhī",
                         "translation": "it"
                       },
-                      "semanticRole": "Patient"
+                      "semanticRole": "Theme"
                     },
                     {
                       "id": "cc2-c1-subj-zhe",
@@ -184,12 +184,12 @@
                       }
                     }
                   ],
-                  "semanticRole": "Agent"
+                  "semanticRole": "Experiencer"
                 },
                 {
                   "id": "cc2-c1-pred",
                   "role": "Predicate",
-                  "subRole": "comparative (不如)",
+                  "subRole": "comparison",
                   "children": [
                     {
                       "id": "cc2-c1-pred-neg",
@@ -204,7 +204,7 @@
                     {
                       "id": "cc2-c1-pred-obj",
                       "role": "Object",
-                      "subRole": "者-nominalization",
+                      "subRole": "nominalization",
                       "children": [
                         {
                           "id": "cc2-c1-pred-obj-v",
@@ -223,7 +223,7 @@
                             "pinyin": "zhī",
                             "translation": "it"
                           },
-                          "semanticRole": "Patient"
+                          "semanticRole": "Theme"
                         },
                         {
                           "id": "cc2-c1-pred-obj-zhe",
@@ -236,7 +236,7 @@
                           }
                         }
                       ],
-                      "semanticRole": "Patient"
+                      "semanticRole": "Theme"
                     }
                   ]
                 }
@@ -245,12 +245,12 @@
             {
               "id": "cc2-clause2",
               "role": "Embedded Clause",
-              "subRole": "comparison clause",
+              "subRole": "comparison",
               "children": [
                 {
                   "id": "cc2-c2-subj",
                   "role": "Subject",
-                  "subRole": "者-nominalization",
+                  "subRole": "nominalization",
                   "children": [
                     {
                       "id": "cc2-c2-subj-v",
@@ -269,7 +269,7 @@
                         "pinyin": "zhī",
                         "translation": "it"
                       },
-                      "semanticRole": "Patient"
+                      "semanticRole": "Theme"
                     },
                     {
                       "id": "cc2-c2-subj-zhe",
@@ -282,12 +282,12 @@
                       }
                     }
                   ],
-                  "semanticRole": "Agent"
+                  "semanticRole": "Experiencer"
                 },
                 {
                   "id": "cc2-c2-pred",
                   "role": "Predicate",
-                  "subRole": "comparative (不如)",
+                  "subRole": "comparison",
                   "children": [
                     {
                       "id": "cc2-c2-pred-neg",
@@ -302,7 +302,7 @@
                     {
                       "id": "cc2-c2-pred-obj",
                       "role": "Object",
-                      "subRole": "者-nominalization",
+                      "subRole": "nominalization",
                       "children": [
                         {
                           "id": "cc2-c2-pred-obj-v",
@@ -311,7 +311,8 @@
                             "hanzi": "樂",
                             "pinyin": "lè",
                             "translation": "delight in"
-                          }
+                          },
+                          "subRole": "putative"
                         },
                         {
                           "id": "cc2-c2-pred-obj-o",
@@ -321,7 +322,7 @@
                             "pinyin": "zhī",
                             "translation": "it"
                           },
-                          "semanticRole": "Patient"
+                          "semanticRole": "Theme"
                         },
                         {
                           "id": "cc2-c2-pred-obj-zhe",
@@ -334,7 +335,7 @@
                           }
                         }
                       ],
-                      "semanticRole": "Patient"
+                      "semanticRole": "Theme"
                     }
                   ]
                 }
@@ -368,7 +369,7 @@
         {
           "id": "cc3-topic",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc3-t-subj",
@@ -413,7 +414,7 @@
             {
               "id": "cc3-c-adv",
               "role": "Adjunct",
-              "subRole": "certainty",
+              "subRole": "modal",
               "text": {
                 "hanzi": "必",
                 "pinyin": "bì",
@@ -453,12 +454,12 @@
                   }
                 }
               ],
-              "semanticRole": "Patient"
+              "semanticRole": "Theme"
             },
             {
               "id": "cc3-c-yan",
               "role": "Particle",
-              "subRole": "fusional coverb (= 於 + 之)",
+              "subRole": "fusional coverb",
               "text": {
                 "hanzi": "焉",
                 "pinyin": "yān",
@@ -506,12 +507,12 @@
             {
               "id": "cc4-t-pred",
               "role": "Verb Phrase",
-              "subRole": "potential complement",
+              "subRole": "potential",
               "children": [
                 {
                   "id": "cc4-t-pred-ke",
                   "role": "Adjunct",
-                  "subRole": "potential",
+                  "subRole": "modal",
                   "text": {
                     "hanzi": "可",
                     "pinyin": "kě",
@@ -535,7 +536,6 @@
         {
           "id": "cc4-comment",
           "role": "Comment",
-          "subRole": "identity statement",
           "children": [
             {
               "id": "cc4-c-fei",
@@ -635,7 +635,7 @@
               }
             }
           ],
-          "semanticRole": "Agent"
+          "semanticRole": "Theme"
         },
         {
           "id": "cc5-comment",
@@ -653,7 +653,7 @@
             {
               "id": "cc5-c-pp",
               "role": "Adjunct",
-              "subRole": "locative (於-phrase)",
+              "subRole": "location",
               "children": [
                 {
                   "id": "cc5-c-pp-prep",
@@ -662,7 +662,8 @@
                     "hanzi": "於",
                     "pinyin": "yú",
                     "translation": "at / from"
-                  }
+                  },
+                  "subRole": "locative coverb"
                 },
                 {
                   "id": "cc5-c-pp-n",
@@ -709,8 +710,8 @@
     "pinyin": "Wēn gù ér zhī xīn, kě yǐ wéi shī yǐ.",
     "translation": "To review the old and understand the new, with this one can be a teacher.",
     "explanation": {
-      "en": "Confucius defines the essence of good teaching: a true teacher does not merely memorize the past but **gains fresh insight from revisiting old material**. The ability to draw new understanding from familiar knowledge is what qualifies someone to guide others. This idea shaped the Chinese educational tradition of repeated, reflective study. *Grammatically,* **而** (ér) chains two actions: **溫故** (\"review the old\") and **知新** (\"understand the new\"), implying the second *arises from* the first. The verbs **溫** and **知** take adjective-turned-nouns as objects: **故** (old things) and **新** (new things); classical Chinese freely converts adjectives to nouns without morphological change. The second clause introduces **可以** (kě yǐ, \"can thereby\") and **為** (wéi, \"serve as\"), followed by **矣** (yǐ), a sentence-final particle expressing a settled conclusion. The verb **為** is tagged `Head Verb (copulative)` in the tree — it functions as a linking verb connecting 師 to the preceding clause.",
-      "zh": "孔子定义好老师的本质：真正的老师能从旧知识中发现新道理。**温**是\"温习\"，**故**是\"旧的知识\"。**而**连接因果：因为温习旧知→所以获得新知。**知新**是\"获得新的理解\"。**可以为师矣**：**可以**表示\"够资格\"，**为**是\"成为\"，**师**是\"老师\"，**矣**是语气词表确认。整句是一个条件→资格判断的结构。动词**為**在树中标记为`Head Verb (copulative)`——在此用作连接\"師\"与前一分句的系动词。"
+      "en": "Confucius defines the essence of good teaching: a true teacher does not merely memorize the past but **gains fresh insight from revisiting old material**. The ability to draw new understanding from familiar knowledge is what qualifies someone to guide others. This idea shaped the Chinese educational tradition of repeated, reflective study. *Grammatically,* **而** (ér) chains two actions: **溫故** (\"review the old\") and **知新** (\"understand the new\"), implying the second *arises from* the first. The verbs **溫** and **知** take adjective-turned-nouns as objects: **故** (old things) and **新** (new things); classical Chinese freely converts adjectives to nouns without morphological change. The second clause introduces **可以** (kě yǐ, \"can thereby\") and **為** (wéi, \"serve as\"), followed by **矣** (yǐ), a sentence-final particle expressing a settled conclusion. The verb **為** is tagged **Head Verb (copulative)** in the tree — it functions as a linking verb connecting 師 to the preceding clause.",
+      "zh": "孔子定义好老师的本质：真正的老师能从旧知识中发现新道理。**温**是\"温习\"，**故**是\"旧的知识\"。**而**连接因果：因为温习旧知→所以获得新知。**知新**是\"获得新的理解\"。**可以为师矣**：**可以**表示\"够资格\"，**为**是\"成为\"，**师**是\"老师\"，**矣**是语气词表确认。整句是一个条件→资格判断的结构。动词**為**在树中标记为**Head Verb (copulative)**——在此用作连接\"師\"与前一分句的系动词。"
     },
     "tree": {
       "id": "cc6-root",
@@ -719,7 +720,7 @@
         {
           "id": "cc6-topic",
           "role": "Topic",
-          "subRole": "sequential clauses",
+          "subRole": "sequential",
           "children": [
             {
               "id": "cc6-t-vp1",
@@ -737,7 +738,7 @@
                 {
                   "id": "cc6-t-vp1-obj",
                   "role": "Object",
-                  "subRole": "adj → noun",
+                  "subRole": "nominalization",
                   "text": {
                     "hanzi": "故",
                     "pinyin": "gù",
@@ -773,7 +774,7 @@
                 {
                   "id": "cc6-t-vp2-obj",
                   "role": "Object",
-                  "subRole": "adj → noun",
+                  "subRole": "nominalization",
                   "text": {
                     "hanzi": "新",
                     "pinyin": "xīn",
@@ -783,8 +784,7 @@
                 }
               ]
             }
-          ],
-          "semanticRole": "Agent"
+          ]
         },
         {
           "id": "cc6-comment",
@@ -793,7 +793,7 @@
             {
               "id": "cc6-c-keyi",
               "role": "Adjunct",
-              "subRole": "potential",
+              "subRole": "modal",
               "text": {
                 "hanzi": "可以",
                 "pinyin": "kě yǐ",
@@ -803,7 +803,7 @@
             {
               "id": "cc6-c-v",
               "role": "Head Verb",
-              "subRole": "copulative",
+              "subRole": "quasi-copula",
               "text": {
                 "hanzi": "為",
                 "pinyin": "wéi",
@@ -818,12 +818,12 @@
                 "pinyin": "shī",
                 "translation": "teacher"
               },
-              "semanticRole": "Patient"
+              "semanticRole": "Theme"
             },
             {
               "id": "cc6-c-yi",
               "role": "Particle",
-              "subRole": "conclusive",
+              "subRole": "sentence-final",
               "text": {
                 "hanzi": "矣",
                 "pinyin": "yǐ",
@@ -867,12 +867,12 @@
                 "pinyin": "jǐ",
                 "translation": "oneself"
               },
-              "semanticRole": "Agent"
+              "semanticRole": "Experiencer"
             },
             {
               "id": "cc7-t-suo",
               "role": "Particle",
-              "subRole": "nominalizer",
+              "subRole": "object nominalizer",
               "text": {
                 "hanzi": "所",
                 "pinyin": "suǒ",
@@ -898,13 +898,12 @@
                 "translation": "desire"
               }
             }
-          ],
-          "semanticRole": "Agent"
+          ]
         },
         {
           "id": "cc7-comment",
           "role": "Comment",
-          "subRole": "prohibitive command",
+          "subRole": "prohibitive negation",
           "children": [
             {
               "id": "cc7-c-wu",
@@ -928,7 +927,7 @@
             {
               "id": "cc7-c-pp",
               "role": "Adjunct",
-              "subRole": "target (於-phrase)",
+              "subRole": "target",
               "children": [
                 {
                   "id": "cc7-c-pp-prep",
@@ -937,7 +936,8 @@
                     "hanzi": "於",
                     "pinyin": "yú",
                     "translation": "upon"
-                  }
+                  },
+                  "subRole": "target coverb"
                 },
                 {
                   "id": "cc7-c-pp-obj",
@@ -1021,7 +1021,6 @@
             {
               "id": "cc8-c-obj",
               "role": "Object",
-              "subRole": "reflexive",
               "children": [
                 {
                   "id": "cc8-c-obj-attr",
@@ -1050,7 +1049,8 @@
     },
     "relatedIds": [
       "cc6",
-      "cc16"
+      "cc16",
+      "cc55"
     ]
   },
   {
@@ -1092,7 +1092,7 @@
               }
             }
           ],
-          "semanticRole": "Agent"
+          "semanticRole": "Theme"
         },
         {
           "id": "cc9-comment",
@@ -1127,12 +1127,12 @@
                 "pinyin": "zhǒng",
                 "translation": "seed / lineage"
               },
-              "semanticRole": "Patient"
+              "semanticRole": "Theme"
             },
             {
               "id": "cc9-c-hu",
               "role": "Particle",
-              "subRole": "interrogative (rhetorical)",
+              "subRole": "question particle",
               "text": {
                 "hanzi": "乎",
                 "pinyin": "hū",
@@ -1145,7 +1145,8 @@
     },
     "relatedIds": [
       "cc1",
-      "cc10"
+      "cc10",
+      "cc54"
     ]
   },
   {
@@ -1167,12 +1168,11 @@
         {
           "id": "cc10-clause1",
           "role": "Topic",
-          "subRole": "analogy",
           "children": [
             {
               "id": "cc10-c1-subj",
               "role": "Subject",
-              "subRole": "者-nominalization",
+              "subRole": "nominalization",
               "children": [
                 {
                   "id": "cc10-c1-subj-v",
@@ -1194,7 +1194,7 @@
                   }
                 }
               ],
-              "semanticRole": "Agent"
+              "semanticRole": "Theme"
             },
             {
               "id": "cc10-c1-pred",
@@ -1203,7 +1203,7 @@
                 {
                   "id": "cc10-c1-pred-v",
                   "role": "Head Verb",
-                  "subRole": "simile",
+                  "subRole": "comparison",
                   "text": {
                     "hanzi": "如",
                     "pinyin": "rú",
@@ -1218,12 +1218,12 @@
                     "pinyin": "sī",
                     "translation": "this (the river)"
                   },
-                  "semanticRole": "Patient"
+                  "semanticRole": "Theme"
                 },
                 {
                   "id": "cc10-c1-pred-fu",
                   "role": "Particle",
-                  "subRole": "exclamatory",
+                  "subRole": "sentence-final",
                   "text": {
                     "hanzi": "夫",
                     "pinyin": "fú",
@@ -1232,13 +1232,11 @@
                 }
               ]
             }
-          ],
-          "semanticRole": "Agent"
+          ]
         },
         {
           "id": "cc10-clause2",
           "role": "Comment",
-          "subRole": "elaboration",
           "children": [
             {
               "id": "cc10-c2-neg",
@@ -1262,7 +1260,7 @@
             {
               "id": "cc10-c2-time",
               "role": "Adjunct",
-              "subRole": "time span",
+              "subRole": "time",
               "children": [
                 {
                   "id": "cc10-c2-time-d",
@@ -1317,12 +1315,11 @@
             "pinyin": "shēng",
             "translation": "life"
           },
-          "semanticRole": "Agent"
+          "semanticRole": "Theme"
         },
         {
           "id": "cc11-comment",
           "role": "Comment",
-          "subRole": "identity statement",
           "children": [
             {
               "id": "cc11-c-adv",
@@ -1341,17 +1338,17 @@
                 "pinyin": "wǒ",
                 "translation": "I / my"
               },
-              "semanticRole": "Agent"
+              "semanticRole": "Experiencer"
             },
             {
               "id": "cc11-c-pred",
               "role": "Predicate",
-              "subRole": "所-nominalization",
+              "subRole": "nominalization",
               "children": [
                 {
                   "id": "cc11-c-pred-suo",
                   "role": "Particle",
-                  "subRole": "nominalizer",
+                  "subRole": "object nominalizer",
                   "text": {
                     "hanzi": "所",
                     "pinyin": "suǒ",
@@ -1372,7 +1369,7 @@
             {
               "id": "cc11-c-ye",
               "role": "Particle",
-              "subRole": "assertive",
+              "subRole": "sentence-final",
               "text": {
                 "hanzi": "也",
                 "pinyin": "yě",
@@ -1407,7 +1404,6 @@
         {
           "id": "cc12-topic",
           "role": "Topic",
-          "subRole": "definition topic",
           "children": [
             {
               "id": "cc12-t-n",
@@ -1429,17 +1425,16 @@
               }
             }
           ],
-          "semanticRole": "Agent"
+          "semanticRole": "Theme"
         },
         {
           "id": "cc12-comment",
           "role": "Comment",
-          "subRole": "identity statement",
           "children": [
             {
               "id": "cc12-c-suoyi",
               "role": "Particle",
-              "subRole": "nominalizer",
+              "subRole": "means nominalizer",
               "text": {
                 "hanzi": "所以",
                 "pinyin": "suǒ yǐ",
@@ -1524,7 +1519,7 @@
             {
               "id": "cc12-c-ye",
               "role": "Particle",
-              "subRole": "assertive",
+              "subRole": "sentence-final",
               "text": {
                 "hanzi": "也",
                 "pinyin": "yě",
@@ -1564,7 +1559,7 @@
             "pinyin": "qīng",
             "translation": "blue (dye)"
           },
-          "semanticRole": "Agent"
+          "semanticRole": "Patient"
         },
         {
           "id": "cc13-comment",
@@ -1573,7 +1568,7 @@
             {
               "id": "cc13-c-clause1",
               "role": "Verb Phrase",
-              "subRole": "source clause",
+              "subRole": "source",
               "children": [
                 {
                   "id": "cc13-c-c1-v",
@@ -1587,7 +1582,6 @@
                 {
                   "id": "cc13-c-c1-obj",
                   "role": "Object",
-                  "subRole": "anaphoric pronoun",
                   "text": {
                     "hanzi": "之",
                     "pinyin": "zhī",
@@ -1598,7 +1592,7 @@
                 {
                   "id": "cc13-c-c1-pp",
                   "role": "Adjunct",
-                  "subRole": "source (於-phrase)",
+                  "subRole": "source",
                   "children": [
                     {
                       "id": "cc13-c-c1-pp-prep",
@@ -1607,7 +1601,8 @@
                         "hanzi": "於",
                         "pinyin": "yú",
                         "translation": "from"
-                      }
+                      },
+                      "subRole": "source coverb"
                     },
                     {
                       "id": "cc13-c-c1-pp-obj",
@@ -1635,7 +1630,7 @@
             {
               "id": "cc13-c-clause2",
               "role": "Verb Phrase",
-              "subRole": "comparison clause",
+              "subRole": "comparison",
               "children": [
                 {
                   "id": "cc13-c-c2-pred",
@@ -1650,7 +1645,7 @@
                 {
                   "id": "cc13-c-c2-pp",
                   "role": "Complement",
-                  "subRole": "comparative (於-phrase)",
+                  "subRole": "comparison",
                   "children": [
                     {
                       "id": "cc13-c-c2-pp-prep",
@@ -1659,7 +1654,8 @@
                         "hanzi": "於",
                         "pinyin": "yú",
                         "translation": "than"
-                      }
+                      },
+                      "subRole": "comparative coverb"
                     },
                     {
                       "id": "cc13-c-c2-pp-obj",
@@ -1705,7 +1701,8 @@
           "isDropped": true,
           "subRole": "pro-drop",
           "refersToId": null,
-          "impliedText": "此"
+          "impliedText": "此",
+          "semanticRole": "Theme"
         },
         {
           "id": "cc14-comment",
@@ -1714,7 +1711,7 @@
             {
               "id": "cc14-neg",
               "role": "Adjunct",
-              "subRole": "temporal negation",
+              "subRole": "negation",
               "text": {
                 "hanzi": "未",
                 "pinyin": "wèi",
@@ -1724,13 +1721,13 @@
             {
               "id": "cc14-obj",
               "role": "Object",
-              "subRole": "fronted pronoun (negation inversion)",
+              "subRole": "fronted object",
               "text": {
                 "hanzi": "之",
                 "pinyin": "zhī",
                 "translation": "such a thing"
               },
-              "semanticRole": "Patient"
+              "semanticRole": "Theme"
             },
             {
               "id": "cc14-v",
@@ -1745,7 +1742,7 @@
             {
               "id": "cc14-ye",
               "role": "Particle",
-              "subRole": "assertive",
+              "subRole": "sentence-final",
               "text": {
                 "hanzi": "也",
                 "pinyin": "yě",
@@ -1780,7 +1777,7 @@
         {
           "id": "cc15-topic",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc15-t-time",
@@ -1809,7 +1806,7 @@
                 "pinyin": "dào",
                 "translation": "the Way"
               },
-              "semanticRole": "Patient"
+              "semanticRole": "Theme"
             }
           ]
         },
@@ -1839,7 +1836,7 @@
             {
               "id": "cc15-c-pred",
               "role": "Complement",
-              "subRole": "acceptability",
+              "subRole": "potential",
               "text": {
                 "hanzi": "可",
                 "pinyin": "kě",
@@ -1849,7 +1846,7 @@
             {
               "id": "cc15-c-yi",
               "role": "Particle",
-              "subRole": "conclusive",
+              "subRole": "sentence-final",
               "text": {
                 "hanzi": "矣",
                 "pinyin": "yǐ",
@@ -1884,7 +1881,7 @@
         {
           "id": "cc16-topic",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc16-t-vp1",
@@ -1936,8 +1933,7 @@
                 }
               ]
             }
-          ],
-          "semanticRole": "Agent"
+          ]
         },
         {
           "id": "cc16-comment",
@@ -1946,7 +1942,6 @@
             {
               "id": "cc16-c-subj",
               "role": "Subject",
-              "subRole": "quantity phrase",
               "children": [
                 {
                   "id": "cc16-c-subj-num",
@@ -1967,7 +1962,7 @@
                   }
                 }
               ],
-              "semanticRole": "Agent"
+              "semanticRole": "Theme"
             },
             {
               "id": "cc16-c-neg",
@@ -2015,158 +2010,182 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc17-clause1",
-          "role": "Topic",
-          "subRole": "conditional clause",
+          "id": "cc17-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc17-c1-cond",
-              "role": "Adjunct",
-              "subRole": "conditional clause",
+              "id": "cc17-clause1",
+              "role": "Embedded Clause",
+              "subRole": "contrast",
               "children": [
                 {
-                  "id": "cc17-c1-v1",
-                  "role": "Head Verb",
-                  "text": {
-                    "hanzi": "學",
-                    "pinyin": "xué",
-                    "translation": "study"
-                  }
+                  "id": "cc17-c1-ghost",
+                  "role": "Subject",
+                  "subRole": "pro-drop",
+                  "semanticRole": "Agent",
+                  "isDropped": true,
+                  "impliedText": "人",
+                  "refersToId": null
                 },
                 {
-                  "id": "cc17-c1-er",
-                  "role": "Particle",
-                  "subRole": "contrastive connective",
-                  "text": {
-                    "hanzi": "而",
-                    "pinyin": "ér",
-                    "translation": "but / without"
-                  }
-                },
-                {
-                  "id": "cc17-c1-neg",
+                  "id": "cc17-c1-cond",
                   "role": "Adjunct",
-                  "subRole": "negation",
-                  "text": {
-                    "hanzi": "不",
-                    "pinyin": "bù",
-                    "translation": "not"
-                  }
+                  "subRole": "conditional",
+                  "children": [
+                    {
+                      "id": "cc17-c1-v1",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "學",
+                        "pinyin": "xué",
+                        "translation": "study"
+                      }
+                    },
+                    {
+                      "id": "cc17-c1-er",
+                      "role": "Particle",
+                      "subRole": "contrastive connective",
+                      "text": {
+                        "hanzi": "而",
+                        "pinyin": "ér",
+                        "translation": "but / without"
+                      }
+                    },
+                    {
+                      "id": "cc17-c1-neg",
+                      "role": "Adjunct",
+                      "subRole": "negation",
+                      "text": {
+                        "hanzi": "不",
+                        "pinyin": "bù",
+                        "translation": "not"
+                      }
+                    },
+                    {
+                      "id": "cc17-c1-v2",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "思",
+                        "pinyin": "sī",
+                        "translation": "think"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "id": "cc17-c1-v2",
-                  "role": "Head Verb",
-                  "text": {
-                    "hanzi": "思",
-                    "pinyin": "sī",
-                    "translation": "think"
-                  }
+                  "id": "cc17-c1-result",
+                  "role": "Predicate",
+                  "subRole": "consequence",
+                  "children": [
+                    {
+                      "id": "cc17-c1-ze",
+                      "role": "Adjunct",
+                      "subRole": "consequence",
+                      "text": {
+                        "hanzi": "則",
+                        "pinyin": "zé",
+                        "translation": "then / leads to"
+                      }
+                    },
+                    {
+                      "id": "cc17-c1-adj",
+                      "role": "Head Verb",
+                      "subRole": "adjectival predicate",
+                      "text": {
+                        "hanzi": "罔",
+                        "pinyin": "wǎng",
+                        "translation": "confused / bewildered"
+                      }
+                    }
+                  ]
                 }
               ]
             },
             {
-              "id": "cc17-c1-result",
-              "role": "Predicate",
-              "subRole": "consequence (則)",
+              "id": "cc17-clause2",
+              "role": "Embedded Clause",
+              "subRole": "contrast",
               "children": [
                 {
-                  "id": "cc17-c1-ze",
-                  "role": "Particle",
-                  "subRole": "conditional clause",
-                  "text": {
-                    "hanzi": "則",
-                    "pinyin": "zé",
-                    "translation": "then / leads to"
-                  }
+                  "id": "cc17-c2-ghost",
+                  "role": "Subject",
+                  "subRole": "pro-drop",
+                  "semanticRole": "Agent",
+                  "isDropped": true,
+                  "impliedText": "人",
+                  "refersToId": null
                 },
                 {
-                  "id": "cc17-c1-adj",
-                  "role": "Head Verb",
-                  "subRole": "adjectival predicate",
-                  "text": {
-                    "hanzi": "罔",
-                    "pinyin": "wǎng",
-                    "translation": "confused / bewildered"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "cc17-clause2",
-          "role": "Comment",
-          "subRole": "consequence clause",
-          "children": [
-            {
-              "id": "cc17-c2-cond",
-              "role": "Adjunct",
-              "subRole": "conditional clause",
-              "children": [
-                {
-                  "id": "cc17-c2-v1",
-                  "role": "Head Verb",
-                  "text": {
-                    "hanzi": "思",
-                    "pinyin": "sī",
-                    "translation": "think"
-                  }
-                },
-                {
-                  "id": "cc17-c2-er",
-                  "role": "Particle",
-                  "subRole": "contrastive connective",
-                  "text": {
-                    "hanzi": "而",
-                    "pinyin": "ér",
-                    "translation": "but / without"
-                  }
-                },
-                {
-                  "id": "cc17-c2-neg",
+                  "id": "cc17-c2-cond",
                   "role": "Adjunct",
-                  "subRole": "negation",
-                  "text": {
-                    "hanzi": "不",
-                    "pinyin": "bù",
-                    "translation": "not"
-                  }
+                  "subRole": "conditional",
+                  "children": [
+                    {
+                      "id": "cc17-c2-v1",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "思",
+                        "pinyin": "sī",
+                        "translation": "think"
+                      }
+                    },
+                    {
+                      "id": "cc17-c2-er",
+                      "role": "Particle",
+                      "subRole": "contrastive connective",
+                      "text": {
+                        "hanzi": "而",
+                        "pinyin": "ér",
+                        "translation": "but / without"
+                      }
+                    },
+                    {
+                      "id": "cc17-c2-neg",
+                      "role": "Adjunct",
+                      "subRole": "negation",
+                      "text": {
+                        "hanzi": "不",
+                        "pinyin": "bù",
+                        "translation": "not"
+                      }
+                    },
+                    {
+                      "id": "cc17-c2-v2",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "學",
+                        "pinyin": "xué",
+                        "translation": "study"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "id": "cc17-c2-v2",
-                  "role": "Head Verb",
-                  "text": {
-                    "hanzi": "學",
-                    "pinyin": "xué",
-                    "translation": "study"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "cc17-c2-result",
-              "role": "Predicate",
-              "subRole": "consequence (則)",
-              "children": [
-                {
-                  "id": "cc17-c2-ze",
-                  "role": "Particle",
-                  "subRole": "conditional clause",
-                  "text": {
-                    "hanzi": "則",
-                    "pinyin": "zé",
-                    "translation": "then / leads to"
-                  }
-                },
-                {
-                  "id": "cc17-c2-adj",
-                  "role": "Head Verb",
-                  "subRole": "adjectival predicate",
-                  "text": {
-                    "hanzi": "殆",
-                    "pinyin": "dài",
-                    "translation": "imperiled / lost"
-                  }
+                  "id": "cc17-c2-result",
+                  "role": "Predicate",
+                  "subRole": "consequence",
+                  "children": [
+                    {
+                      "id": "cc17-c2-ze",
+                      "role": "Adjunct",
+                      "subRole": "consequence",
+                      "text": {
+                        "hanzi": "則",
+                        "pinyin": "zé",
+                        "translation": "then / leads to"
+                      }
+                    },
+                    {
+                      "id": "cc17-c2-adj",
+                      "role": "Head Verb",
+                      "subRole": "adjectival predicate",
+                      "text": {
+                        "hanzi": "殆",
+                        "pinyin": "dài",
+                        "translation": "imperiled / lost"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -2198,7 +2217,7 @@
         {
           "id": "cc18-topic",
           "role": "Topic",
-          "subRole": "concessive clause (而)",
+          "subRole": "concession",
           "children": [
             {
               "id": "cc18-t-clause1",
@@ -2212,7 +2231,7 @@
                     "pinyin": "rén",
                     "translation": "others / people"
                   },
-                  "semanticRole": "Agent"
+                  "semanticRole": "Experiencer"
                 },
                 {
                   "id": "cc18-t-c1-neg",
@@ -2271,8 +2290,7 @@
                 }
               ]
             }
-          ],
-          "semanticRole": "Agent"
+          ]
         },
         {
           "id": "cc18-comment",
@@ -2312,7 +2330,7 @@
             {
               "id": "cc18-c-hu",
               "role": "Particle",
-              "subRole": "interrogative (rhetorical)",
+              "subRole": "question particle",
               "text": {
                 "hanzi": "乎",
                 "pinyin": "hū",
@@ -2345,110 +2363,113 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc19-clause1",
-          "role": "Topic",
+          "id": "cc19-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc19-c1-subj",
-              "role": "Subject",
-              "subRole": "者-nominalization",
+              "id": "cc19-clause1",
+              "role": "Embedded Clause",
               "children": [
                 {
-                  "id": "cc19-c1-subj-v",
-                  "role": "Head Verb",
-                  "text": {
-                    "hanzi": "知",
-                    "pinyin": "zhī",
-                    "translation": "know"
-                  }
+                  "id": "cc19-c1-subj",
+                  "role": "Subject",
+                  "subRole": "nominalization",
+                  "children": [
+                    {
+                      "id": "cc19-c1-subj-v",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "知",
+                        "pinyin": "zhī",
+                        "translation": "know"
+                      }
+                    },
+                    {
+                      "id": "cc19-c1-subj-obj",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "人",
+                        "pinyin": "rén",
+                        "translation": "others"
+                      },
+                      "semanticRole": "Theme"
+                    },
+                    {
+                      "id": "cc19-c1-subj-zhe",
+                      "role": "Particle",
+                      "subRole": "nominalizer",
+                      "text": {
+                        "hanzi": "者",
+                        "pinyin": "zhě",
+                        "translation": "(one who…)"
+                      }
+                    }
+                  ],
+                  "semanticRole": "Experiencer"
                 },
                 {
-                  "id": "cc19-c1-subj-obj",
-                  "role": "Object",
+                  "id": "cc19-c1-pred",
+                  "role": "Predicate",
+                  "subRole": "adjectival predicate",
                   "text": {
-                    "hanzi": "人",
-                    "pinyin": "rén",
-                    "translation": "others"
-                  },
-                  "semanticRole": "Patient"
-                },
-                {
-                  "id": "cc19-c1-subj-zhe",
-                  "role": "Particle",
-                  "subRole": "nominalizer",
-                  "text": {
-                    "hanzi": "者",
-                    "pinyin": "zhě",
-                    "translation": "(one who…)"
+                    "hanzi": "智",
+                    "pinyin": "zhì",
+                    "translation": "wise"
                   }
                 }
-              ],
-              "semanticRole": "Agent"
+              ]
             },
             {
-              "id": "cc19-c1-pred",
-              "role": "Predicate",
-              "subRole": "bare adjective",
-              "text": {
-                "hanzi": "智",
-                "pinyin": "zhì",
-                "translation": "wise"
-              }
-            }
-          ],
-          "semanticRole": "Agent"
-        },
-        {
-          "id": "cc19-clause2",
-          "role": "Comment",
-          "subRole": "parallel clause",
-          "children": [
-            {
-              "id": "cc19-c2-subj",
-              "role": "Subject",
-              "subRole": "者-nominalization (reflexive)",
+              "id": "cc19-clause2",
+              "role": "Embedded Clause",
               "children": [
                 {
-                  "id": "cc19-c2-subj-refl",
-                  "role": "Adjunct",
-                  "subRole": "reflexive",
-                  "text": {
-                    "hanzi": "自",
-                    "pinyin": "zì",
-                    "translation": "self"
-                  }
+                  "id": "cc19-c2-subj",
+                  "role": "Subject",
+                  "subRole": "nominalization",
+                  "children": [
+                    {
+                      "id": "cc19-c2-subj-refl",
+                      "role": "Adjunct",
+                      "text": {
+                        "hanzi": "自",
+                        "pinyin": "zì",
+                        "translation": "self"
+                      }
+                    },
+                    {
+                      "id": "cc19-c2-subj-v",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "知",
+                        "pinyin": "zhī",
+                        "translation": "know"
+                      }
+                    },
+                    {
+                      "id": "cc19-c2-subj-zhe",
+                      "role": "Particle",
+                      "subRole": "nominalizer",
+                      "text": {
+                        "hanzi": "者",
+                        "pinyin": "zhě",
+                        "translation": "(one who…)"
+                      }
+                    }
+                  ],
+                  "semanticRole": "Experiencer"
                 },
                 {
-                  "id": "cc19-c2-subj-v",
-                  "role": "Head Verb",
+                  "id": "cc19-c2-pred",
+                  "role": "Predicate",
+                  "subRole": "adjectival predicate",
                   "text": {
-                    "hanzi": "知",
-                    "pinyin": "zhī",
-                    "translation": "know"
-                  }
-                },
-                {
-                  "id": "cc19-c2-subj-zhe",
-                  "role": "Particle",
-                  "subRole": "nominalizer",
-                  "text": {
-                    "hanzi": "者",
-                    "pinyin": "zhě",
-                    "translation": "(one who…)"
+                    "hanzi": "明",
+                    "pinyin": "míng",
+                    "translation": "enlightened / clear-sighted"
                   }
                 }
-              ],
-              "semanticRole": "Agent"
-            },
-            {
-              "id": "cc19-c2-pred",
-              "role": "Predicate",
-              "subRole": "bare adjective",
-              "text": {
-                "hanzi": "明",
-                "pinyin": "míng",
-                "translation": "enlightened / clear-sighted"
-              }
+              ]
             }
           ]
         }
@@ -2476,64 +2497,102 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc20-clause1",
-          "role": "Topic",
+          "id": "cc20-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc20-c1-subj",
-              "role": "Subject",
+              "id": "cc20-clause1",
+              "role": "Embedded Clause",
               "children": [
                 {
-                  "id": "cc20-c1-subj-attr",
-                  "role": "Attributive",
-                  "text": {
-                    "hanzi": "天",
-                    "pinyin": "tiān",
-                    "translation": "heaven / weather"
-                  }
-                },
-                {
-                  "id": "cc20-c1-subj-n",
-                  "role": "Head Noun",
-                  "text": {
-                    "hanzi": "時",
-                    "pinyin": "shí",
-                    "translation": "timing / season"
-                  }
-                }
-              ],
-              "semanticRole": "Agent"
-            },
-            {
-              "id": "cc20-c1-pred",
-              "role": "Predicate",
-              "subRole": "comparative (不如)",
-              "children": [
-                {
-                  "id": "cc20-c1-pred-v",
-                  "role": "Adjunct",
-                  "subRole": "comparative negation",
-                  "text": {
-                    "hanzi": "不如",
-                    "pinyin": "bù rú",
-                    "translation": "is not as good as"
-                  }
-                },
-                {
-                  "id": "cc20-c1-pred-obj",
-                  "role": "Object",
+                  "id": "cc20-c1-subj",
+                  "role": "Subject",
                   "children": [
                     {
-                      "id": "cc20-c1-pred-obj-attr",
+                      "id": "cc20-c1-subj-attr",
+                      "role": "Attributive",
+                      "text": {
+                        "hanzi": "天",
+                        "pinyin": "tiān",
+                        "translation": "heaven / weather"
+                      }
+                    },
+                    {
+                      "id": "cc20-c1-subj-n",
+                      "role": "Head Noun",
+                      "text": {
+                        "hanzi": "時",
+                        "pinyin": "shí",
+                        "translation": "timing / season"
+                      }
+                    }
+                  ],
+                  "semanticRole": "Theme"
+                },
+                {
+                  "id": "cc20-c1-pred",
+                  "role": "Predicate",
+                  "subRole": "comparison",
+                  "children": [
+                    {
+                      "id": "cc20-c1-pred-v",
+                      "role": "Adjunct",
+                      "subRole": "negation",
+                      "text": {
+                        "hanzi": "不如",
+                        "pinyin": "bù rú",
+                        "translation": "is not as good as"
+                      }
+                    },
+                    {
+                      "id": "cc20-c1-pred-obj",
+                      "role": "Object",
+                      "children": [
+                        {
+                          "id": "cc20-c1-pred-obj-attr",
+                          "role": "Attributive",
+                          "text": {
+                            "hanzi": "地",
+                            "pinyin": "dì",
+                            "translation": "earth / terrain"
+                          }
+                        },
+                        {
+                          "id": "cc20-c1-pred-obj-n",
+                          "role": "Head Noun",
+                          "text": {
+                            "hanzi": "利",
+                            "pinyin": "lì",
+                            "translation": "advantage"
+                          }
+                        }
+                      ],
+                      "semanticRole": "Theme"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cc20-clause2",
+              "role": "Embedded Clause",
+              "subRole": "comparison",
+              "children": [
+                {
+                  "id": "cc20-c2-subj",
+                  "role": "Subject",
+                  "children": [
+                    {
+                      "id": "cc20-c2-subj-attr",
                       "role": "Attributive",
                       "text": {
                         "hanzi": "地",
                         "pinyin": "dì",
-                        "translation": "earth / terrain"
+                        "translation": "terrain"
                       }
                     },
                     {
-                      "id": "cc20-c1-pred-obj-n",
+                      "id": "cc20-c2-subj-n",
                       "role": "Head Noun",
                       "text": {
                         "hanzi": "利",
@@ -2542,82 +2601,49 @@
                       }
                     }
                   ],
-                  "semanticRole": "Patient"
-                }
-              ]
-            }
-          ],
-          "semanticRole": "Agent"
-        },
-        {
-          "id": "cc20-clause2",
-          "role": "Comment",
-          "subRole": "comparison clause",
-          "children": [
-            {
-              "id": "cc20-c2-subj",
-              "role": "Subject",
-              "children": [
-                {
-                  "id": "cc20-c2-subj-attr",
-                  "role": "Attributive",
-                  "text": {
-                    "hanzi": "地",
-                    "pinyin": "dì",
-                    "translation": "terrain"
-                  }
+                  "semanticRole": "Theme"
                 },
                 {
-                  "id": "cc20-c2-subj-n",
-                  "role": "Head Noun",
-                  "text": {
-                    "hanzi": "利",
-                    "pinyin": "lì",
-                    "translation": "advantage"
-                  }
-                }
-              ],
-              "semanticRole": "Agent"
-            },
-            {
-              "id": "cc20-c2-pred",
-              "role": "Predicate",
-              "subRole": "comparative (不如)",
-              "children": [
-                {
-                  "id": "cc20-c2-pred-v",
-                  "role": "Adjunct",
-                  "subRole": "comparative negation",
-                  "text": {
-                    "hanzi": "不如",
-                    "pinyin": "bù rú",
-                    "translation": "is not as good as"
-                  }
-                },
-                {
-                  "id": "cc20-c2-pred-obj",
-                  "role": "Object",
+                  "id": "cc20-c2-pred",
+                  "role": "Predicate",
+                  "subRole": "comparison",
                   "children": [
                     {
-                      "id": "cc20-c2-pred-obj-attr",
-                      "role": "Attributive",
+                      "id": "cc20-c2-pred-v",
+                      "role": "Adjunct",
+                      "subRole": "negation",
                       "text": {
-                        "hanzi": "人",
-                        "pinyin": "rén",
-                        "translation": "people / human"
+                        "hanzi": "不如",
+                        "pinyin": "bù rú",
+                        "translation": "is not as good as"
                       }
                     },
                     {
-                      "id": "cc20-c2-pred-obj-n",
-                      "role": "Head Noun",
-                      "text": {
-                        "hanzi": "和",
-                        "pinyin": "hé",
-                        "translation": "harmony / unity"
-                      }
+                      "id": "cc20-c2-pred-obj",
+                      "role": "Object",
+                      "children": [
+                        {
+                          "id": "cc20-c2-pred-obj-attr",
+                          "role": "Attributive",
+                          "text": {
+                            "hanzi": "人",
+                            "pinyin": "rén",
+                            "translation": "people / human"
+                          }
+                        },
+                        {
+                          "id": "cc20-c2-pred-obj-n",
+                          "role": "Head Noun",
+                          "text": {
+                            "hanzi": "和",
+                            "pinyin": "hé",
+                            "translation": "harmony / unity"
+                          }
+                        }
+                      ],
+                      "semanticRole": "Theme"
                     }
-                  ],
-                  "semanticRole": "Patient"
+                  ]
                 }
               ]
             }
@@ -2647,54 +2673,68 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc21-pp",
-          "role": "Adjunct",
-          "subRole": "instrumental",
-          "children": [
-            {
-              "id": "cc21-yi",
-              "role": "Preposition",
-              "subRole": "instrumental coverb",
-              "text": {
-                "hanzi": "以",
-                "pinyin": "yǐ",
-                "translation": "with / using"
-              }
-            },
-            {
-              "id": "cc21-de",
-              "role": "Object",
-              "text": {
-                "hanzi": "德",
-                "pinyin": "dé",
-                "translation": "virtue"
-              },
-              "semanticRole": "Patient"
-            }
-          ]
+          "id": "cc21-ghost",
+          "role": "Topic",
+          "subRole": "pro-drop",
+          "semanticRole": "Agent",
+          "isDropped": true,
+          "impliedText": "人",
+          "refersToId": null
         },
         {
-          "id": "cc21-vp",
-          "role": "Verb Phrase",
+          "id": "cc21-comment",
+          "role": "Comment",
           "children": [
             {
-              "id": "cc21-bao",
-              "role": "Head Verb",
-              "text": {
-                "hanzi": "報",
-                "pinyin": "bào",
-                "translation": "repay / reciprocate"
-              }
+              "id": "cc21-pp",
+              "role": "Adjunct",
+              "subRole": "instrumental",
+              "children": [
+                {
+                  "id": "cc21-yi",
+                  "role": "Preposition",
+                  "subRole": "instrumental",
+                  "text": {
+                    "hanzi": "以",
+                    "pinyin": "yǐ",
+                    "translation": "with / using"
+                  }
+                },
+                {
+                  "id": "cc21-de",
+                  "role": "Object",
+                  "text": {
+                    "hanzi": "德",
+                    "pinyin": "dé",
+                    "translation": "virtue"
+                  }
+                }
+              ]
             },
             {
-              "id": "cc21-yuan",
-              "role": "Object",
-              "text": {
-                "hanzi": "怨",
-                "pinyin": "yuàn",
-                "translation": "resentment"
-              },
-              "semanticRole": "Patient"
+              "id": "cc21-vp",
+              "role": "Verb Phrase",
+              "children": [
+                {
+                  "id": "cc21-bao",
+                  "role": "Head Verb",
+                  "text": {
+                    "hanzi": "報",
+                    "pinyin": "bào",
+                    "translation": "repay / reciprocate"
+                  }
+                },
+                {
+                  "id": "cc21-yuan",
+                  "role": "Object",
+                  "text": {
+                    "hanzi": "怨",
+                    "pinyin": "yuàn",
+                    "translation": "resentment"
+                  },
+                  "semanticRole": "Patient"
+                }
+              ]
             }
           ]
         }
@@ -2702,7 +2742,8 @@
     },
     "relatedIds": [
       "cc13",
-      "cc22"
+      "cc22",
+      "cc55"
     ]
   },
   {
@@ -2722,87 +2763,91 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc22-c1",
-          "role": "Topic",
-          "subRole": "thesis clause",
+          "id": "cc22-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc22-c1-v",
-              "role": "Head Verb",
-              "text": {
-                "hanzi": "生",
-                "pinyin": "shēng",
-                "translation": "live / arise"
-              }
-            },
-            {
-              "id": "cc22-c1-pp",
-              "role": "Complement",
-              "subRole": "於-phrase (source/cause)",
+              "id": "cc22-c1",
+              "role": "Embedded Clause",
               "children": [
                 {
-                  "id": "cc22-c1-yu",
-                  "role": "Preposition",
-                  "subRole": "source coverb",
+                  "id": "cc22-c1-v",
+                  "role": "Head Verb",
                   "text": {
-                    "hanzi": "於",
-                    "pinyin": "yú",
-                    "translation": "from / out of"
+                    "hanzi": "生",
+                    "pinyin": "shēng",
+                    "translation": "live / arise"
                   }
                 },
                 {
-                  "id": "cc22-c1-obj",
-                  "role": "Object",
-                  "text": {
-                    "hanzi": "憂患",
-                    "pinyin": "yōu huàn",
-                    "translation": "worry and hardship"
-                  },
-                  "semanticRole": "Patient"
+                  "id": "cc22-c1-pp",
+                  "role": "Complement",
+                  "subRole": "source",
+                  "children": [
+                    {
+                      "id": "cc22-c1-yu",
+                      "role": "Preposition",
+                      "subRole": "source coverb",
+                      "text": {
+                        "hanzi": "於",
+                        "pinyin": "yú",
+                        "translation": "from / out of"
+                      }
+                    },
+                    {
+                      "id": "cc22-c1-obj",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "憂患",
+                        "pinyin": "yōu huàn",
+                        "translation": "worry and hardship"
+                      },
+                      "semanticRole": "Theme"
+                    }
+                  ]
                 }
               ]
-            }
-          ],
-          "semanticRole": "Agent"
-        },
-        {
-          "id": "cc22-c2",
-          "role": "Comment",
-          "subRole": "antithesis clause",
-          "children": [
-            {
-              "id": "cc22-c2-v",
-              "role": "Head Verb",
-              "text": {
-                "hanzi": "死",
-                "pinyin": "sǐ",
-                "translation": "perish / decline"
-              }
             },
             {
-              "id": "cc22-c2-pp",
-              "role": "Complement",
-              "subRole": "於-phrase (source/cause)",
+              "id": "cc22-c2",
+              "role": "Embedded Clause",
+              "subRole": "contrast",
               "children": [
                 {
-                  "id": "cc22-c2-yu",
-                  "role": "Preposition",
-                  "subRole": "source coverb",
+                  "id": "cc22-c2-v",
+                  "role": "Head Verb",
                   "text": {
-                    "hanzi": "於",
-                    "pinyin": "yú",
-                    "translation": "from / out of"
+                    "hanzi": "死",
+                    "pinyin": "sǐ",
+                    "translation": "perish / decline"
                   }
                 },
                 {
-                  "id": "cc22-c2-obj",
-                  "role": "Object",
-                  "text": {
-                    "hanzi": "安樂",
-                    "pinyin": "ān lè",
-                    "translation": "comfort and ease"
-                  },
-                  "semanticRole": "Patient"
+                  "id": "cc22-c2-pp",
+                  "role": "Complement",
+                  "subRole": "source",
+                  "children": [
+                    {
+                      "id": "cc22-c2-yu",
+                      "role": "Preposition",
+                      "subRole": "source coverb",
+                      "text": {
+                        "hanzi": "於",
+                        "pinyin": "yú",
+                        "translation": "from / out of"
+                      }
+                    },
+                    {
+                      "id": "cc22-c2-obj",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "安樂",
+                        "pinyin": "ān lè",
+                        "translation": "comfort and ease"
+                      },
+                      "semanticRole": "Theme"
+                    }
+                  ]
                 }
               ]
             }
@@ -2832,141 +2877,145 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc23-c1",
-          "role": "Topic",
-          "subRole": "thesis clause",
+          "id": "cc23-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc23-c1-subj",
-              "role": "Subject",
-              "subRole": "者 nominalization",
+              "id": "cc23-c1",
+              "role": "Embedded Clause",
               "children": [
                 {
-                  "id": "cc23-c1-de",
-                  "role": "Head Verb",
-                  "text": {
-                    "hanzi": "得",
-                    "pinyin": "dé",
-                    "translation": "attain / follow"
-                  }
+                  "id": "cc23-c1-subj",
+                  "role": "Subject",
+                  "subRole": "nominalization",
+                  "children": [
+                    {
+                      "id": "cc23-c1-de",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "得",
+                        "pinyin": "dé",
+                        "translation": "attain / follow"
+                      }
+                    },
+                    {
+                      "id": "cc23-c1-dao",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "道",
+                        "pinyin": "dào",
+                        "translation": "the Way"
+                      },
+                      "semanticRole": "Theme"
+                    },
+                    {
+                      "id": "cc23-c1-zhe",
+                      "role": "Particle",
+                      "subRole": "nominalizer",
+                      "text": {
+                        "hanzi": "者",
+                        "pinyin": "zhě",
+                        "translation": "(one who…)"
+                      }
+                    }
+                  ],
+                  "semanticRole": "Agent"
                 },
                 {
-                  "id": "cc23-c1-dao",
-                  "role": "Object",
-                  "text": {
-                    "hanzi": "道",
-                    "pinyin": "dào",
-                    "translation": "the Way"
-                  },
-                  "semanticRole": "Patient"
-                },
-                {
-                  "id": "cc23-c1-zhe",
-                  "role": "Particle",
-                  "subRole": "nominalizer",
-                  "text": {
-                    "hanzi": "者",
-                    "pinyin": "zhě",
-                    "translation": "(one who…)"
-                  }
-                }
-              ],
-              "semanticRole": "Agent"
-            },
-            {
-              "id": "cc23-c1-pred",
-              "role": "Predicate",
-              "children": [
-                {
-                  "id": "cc23-c1-duo",
-                  "role": "Adjunct",
-                  "subRole": "quantity",
-                  "text": {
-                    "hanzi": "多",
-                    "pinyin": "duō",
-                    "translation": "much / many"
-                  }
-                },
-                {
-                  "id": "cc23-c1-zhu",
-                  "role": "Head Verb",
-                  "subRole": "nominal predicate",
-                  "text": {
-                    "hanzi": "助",
-                    "pinyin": "zhù",
-                    "translation": "support / help"
-                  }
+                  "id": "cc23-c1-pred",
+                  "role": "Predicate",
+                  "children": [
+                    {
+                      "id": "cc23-c1-duo",
+                      "role": "Adjunct",
+                      "subRole": "degree",
+                      "text": {
+                        "hanzi": "多",
+                        "pinyin": "duō",
+                        "translation": "much / many"
+                      }
+                    },
+                    {
+                      "id": "cc23-c1-zhu",
+                      "role": "Head Verb",
+                      "subRole": "nominal predicate",
+                      "text": {
+                        "hanzi": "助",
+                        "pinyin": "zhù",
+                        "translation": "support / help"
+                      }
+                    }
+                  ]
                 }
               ]
-            }
-          ],
-          "semanticRole": "Agent"
-        },
-        {
-          "id": "cc23-c2",
-          "role": "Comment",
-          "subRole": "antithesis clause",
-          "children": [
-            {
-              "id": "cc23-c2-subj",
-              "role": "Subject",
-              "subRole": "者 nominalization",
-              "children": [
-                {
-                  "id": "cc23-c2-shi",
-                  "role": "Head Verb",
-                  "text": {
-                    "hanzi": "失",
-                    "pinyin": "shī",
-                    "translation": "lose / abandon"
-                  }
-                },
-                {
-                  "id": "cc23-c2-dao",
-                  "role": "Object",
-                  "text": {
-                    "hanzi": "道",
-                    "pinyin": "dào",
-                    "translation": "the Way"
-                  },
-                  "semanticRole": "Patient"
-                },
-                {
-                  "id": "cc23-c2-zhe",
-                  "role": "Particle",
-                  "subRole": "nominalizer",
-                  "text": {
-                    "hanzi": "者",
-                    "pinyin": "zhě",
-                    "translation": "(one who…)"
-                  }
-                }
-              ],
-              "semanticRole": "Agent"
             },
             {
-              "id": "cc23-c2-pred",
-              "role": "Predicate",
+              "id": "cc23-c2",
+              "role": "Embedded Clause",
+              "subRole": "contrast",
               "children": [
                 {
-                  "id": "cc23-c2-gua",
-                  "role": "Adjunct",
-                  "subRole": "quantity",
-                  "text": {
-                    "hanzi": "寡",
-                    "pinyin": "guǎ",
-                    "translation": "few / little"
-                  }
+                  "id": "cc23-c2-subj",
+                  "role": "Subject",
+                  "subRole": "nominalization",
+                  "children": [
+                    {
+                      "id": "cc23-c2-shi",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "失",
+                        "pinyin": "shī",
+                        "translation": "lose / abandon"
+                      }
+                    },
+                    {
+                      "id": "cc23-c2-dao",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "道",
+                        "pinyin": "dào",
+                        "translation": "the Way"
+                      },
+                      "semanticRole": "Theme"
+                    },
+                    {
+                      "id": "cc23-c2-zhe",
+                      "role": "Particle",
+                      "subRole": "nominalizer",
+                      "text": {
+                        "hanzi": "者",
+                        "pinyin": "zhě",
+                        "translation": "(one who…)"
+                      }
+                    }
+                  ],
+                  "semanticRole": "Agent"
                 },
                 {
-                  "id": "cc23-c2-zhu",
-                  "role": "Head Verb",
-                  "subRole": "nominal predicate",
-                  "text": {
-                    "hanzi": "助",
-                    "pinyin": "zhù",
-                    "translation": "support / help"
-                  }
+                  "id": "cc23-c2-pred",
+                  "role": "Predicate",
+                  "children": [
+                    {
+                      "id": "cc23-c2-gua",
+                      "role": "Adjunct",
+                      "subRole": "degree",
+                      "text": {
+                        "hanzi": "寡",
+                        "pinyin": "guǎ",
+                        "translation": "few / little"
+                      }
+                    },
+                    {
+                      "id": "cc23-c2-zhu",
+                      "role": "Head Verb",
+                      "subRole": "nominal predicate",
+                      "text": {
+                        "hanzi": "助",
+                        "pinyin": "zhù",
+                        "translation": "support / help"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -2996,89 +3045,106 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc24-wu",
-          "role": "Adjunct",
-          "subRole": "prohibitive negation",
-          "text": {
-            "hanzi": "勿",
-            "pinyin": "wù",
-            "translation": "do not!"
-          }
+          "id": "cc24-ghost",
+          "role": "Topic",
+          "subRole": "pro-drop",
+          "semanticRole": "Agent",
+          "isDropped": true,
+          "impliedText": "汝",
+          "refersToId": null
         },
         {
-          "id": "cc24-reason",
-          "role": "Adjunct",
-          "subRole": "causal",
+          "id": "cc24-comment",
+          "role": "Comment",
+          "subRole": "prohibitive negation",
           "children": [
             {
-              "id": "cc24-yi",
-              "role": "Preposition",
-              "subRole": "causal coverb",
+              "id": "cc24-wu",
+              "role": "Adjunct",
+              "subRole": "prohibitive negation",
               "text": {
-                "hanzi": "以",
-                "pinyin": "yǐ",
-                "translation": "because of"
+                "hanzi": "勿",
+                "pinyin": "wù",
+                "translation": "do not!"
               }
             },
             {
-              "id": "cc24-shan",
-              "role": "Noun Phrase",
+              "id": "cc24-reason",
+              "role": "Adjunct",
+              "subRole": "causal",
               "children": [
                 {
-                  "id": "cc24-shan-n",
-                  "role": "Head Noun",
+                  "id": "cc24-yi",
+                  "role": "Preposition",
+                  "subRole": "causal",
                   "text": {
-                    "hanzi": "善",
-                    "pinyin": "shàn",
-                    "translation": "a good deed"
+                    "hanzi": "以",
+                    "pinyin": "yǐ",
+                    "translation": "because of"
                   }
                 },
                 {
-                  "id": "cc24-xiao",
-                  "role": "Complement",
-                  "subRole": "adjectival predicate",
-                  "text": {
-                    "hanzi": "小",
-                    "pinyin": "xiǎo",
-                    "translation": "small"
-                  }
+                  "id": "cc24-shan",
+                  "role": "Noun Phrase",
+                  "children": [
+                    {
+                      "id": "cc24-shan-n",
+                      "role": "Head Noun",
+                      "text": {
+                        "hanzi": "善",
+                        "pinyin": "shàn",
+                        "translation": "a good deed"
+                      },
+                      "semanticRole": "Theme"
+                    },
+                    {
+                      "id": "cc24-xiao",
+                      "role": "Complement",
+                      "subRole": "degree",
+                      "text": {
+                        "hanzi": "小",
+                        "pinyin": "xiǎo",
+                        "translation": "small"
+                      }
+                    }
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "cc24-er",
-          "role": "Particle",
-          "subRole": "concessive connective",
-          "text": {
-            "hanzi": "而",
-            "pinyin": "ér",
-            "translation": "and thereby"
-          }
-        },
-        {
-          "id": "cc24-vp",
-          "role": "Verb Phrase",
-          "children": [
+            },
             {
-              "id": "cc24-bu",
-              "role": "Adjunct",
-              "subRole": "negation",
+              "id": "cc24-er",
+              "role": "Particle",
+              "subRole": "concessive connective",
               "text": {
-                "hanzi": "不",
-                "pinyin": "bù",
-                "translation": "not"
+                "hanzi": "而",
+                "pinyin": "ér",
+                "translation": "and thereby"
               }
             },
             {
-              "id": "cc24-wei",
-              "role": "Head Verb",
-              "text": {
-                "hanzi": "為",
-                "pinyin": "wéi",
-                "translation": "do / act"
-              }
+              "id": "cc24-vp",
+              "role": "Verb Phrase",
+              "children": [
+                {
+                  "id": "cc24-bu",
+                  "role": "Adjunct",
+                  "subRole": "negation",
+                  "text": {
+                    "hanzi": "不",
+                    "pinyin": "bù",
+                    "translation": "not"
+                  }
+                },
+                {
+                  "id": "cc24-wei",
+                  "role": "Head Verb",
+                  "text": {
+                    "hanzi": "為",
+                    "pinyin": "wéi",
+                    "translation": "do / act"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -3112,7 +3178,6 @@
             {
               "id": "cc25-ren",
               "role": "Attributive",
-              "subRole": "possessor",
               "text": {
                 "hanzi": "人",
                 "pinyin": "rén",
@@ -3141,7 +3206,7 @@
             {
               "id": "cc25-ye",
               "role": "Particle",
-              "subRole": "topic pause marker",
+              "subRole": "topic pause",
               "text": {
                 "hanzi": "也",
                 "pinyin": "yě",
@@ -3149,7 +3214,7 @@
               }
             }
           ],
-          "semanticRole": "Agent"
+          "semanticRole": "Theme"
         },
         {
           "id": "cc25-comment",
@@ -3158,7 +3223,7 @@
             {
               "id": "cc25-ge",
               "role": "Adjunct",
-              "subRole": "distributive adverb",
+              "subRole": "scope",
               "text": {
                 "hanzi": "各",
                 "pinyin": "gè",
@@ -3168,7 +3233,7 @@
             {
               "id": "cc25-pp",
               "role": "Verb Phrase",
-              "subRole": "於-phrase (locative)",
+              "subRole": "location",
               "children": [
                 {
                   "id": "cc25-yu",
@@ -3202,8 +3267,7 @@
                         "translation": "type / group"
                       }
                     }
-                  ],
-                  "semanticRole": "Patient"
+                  ]
                 }
               ]
             }
@@ -3235,7 +3299,7 @@
         {
           "id": "cc26-topic",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc26-sui",
@@ -3245,12 +3309,12 @@
                 "pinyin": "suì",
                 "translation": "the year / season"
               },
-              "semanticRole": "Agent"
+              "semanticRole": "Theme"
             },
             {
               "id": "cc26-han",
               "role": "Adjective",
-              "subRole": "predicate adjective",
+              "subRole": "adjectival predicate",
               "text": {
                 "hanzi": "寒",
                 "pinyin": "hán",
@@ -3262,7 +3326,7 @@
         {
           "id": "cc26-comment",
           "role": "Comment",
-          "subRole": "consequence clause",
+          "subRole": "consequence",
           "children": [
             {
               "id": "cc26-ranhou",
@@ -3286,7 +3350,7 @@
             {
               "id": "cc26-obj",
               "role": "Object",
-              "subRole": "之-nominalization",
+              "subRole": "nominalization",
               "children": [
                 {
                   "id": "cc26-sb",
@@ -3296,7 +3360,7 @@
                     "pinyin": "sōng bǎi",
                     "translation": "pine and cypress"
                   },
-                  "semanticRole": "Agent"
+                  "semanticRole": "Theme"
                 },
                 {
                   "id": "cc26-zhi-p",
@@ -3329,7 +3393,7 @@
                 {
                   "id": "cc26-ye",
                   "role": "Particle",
-                  "subRole": "assertive",
+                  "subRole": "sentence-final",
                   "text": {
                     "hanzi": "也",
                     "pinyin": "yě",
@@ -3337,7 +3401,7 @@
                   }
                 }
               ],
-              "semanticRole": "Patient"
+              "semanticRole": "Theme"
             }
           ]
         }
@@ -3357,83 +3421,110 @@
     "pinyin": "Wú shuí qī? Qī tiān hū?",
     "translation": "Whom am I deceiving? Am I deceiving Heaven?",
     "explanation": {
-      "en": "Confucius is ill and his disciples have been pretending to be his ministers to dignify his household — a deception. He rebukes them with two sharp rhetorical questions: first asking *whom* he would be fooling, then escalating to the ultimate audience — Heaven itself. The implication is clear: **you cannot deceive the moral order**. *Grammatically,* this sentence showcases classical **interrogative pronoun fronting**. In classical Chinese, when the object of a verb is a question word, it moves *before* the verb. So instead of 欺誰 (deceive whom?), we get **誰欺** — the **pronoun** 誰 (shuí, \"whom\") is placed before the verb 欺 (qī, \"deceive\"). This is a strict rule in classical grammar that modern Mandarin has entirely lost. **吾** (wú) is the first-person pronoun \"I.\" The second question 欺天乎 uses **乎** (hū) as a rhetorical question particle, with **天** (tiān, \"Heaven\") as the object in normal post-verbal position (no fronting, because 天 is not an interrogative).",
-      "zh": "孔子生病时，弟子们假装有大臣在服侍他（给他一个不配享受的体面葬礼排场）。孔子发现后愤怒地质问。**吾**是\"我\"。**谁欺**是宾语前置的反问：\"我在欺骗谁？\"（正常语序：欺谁）。**欺天乎**是更激烈的反问：\"难道要欺骗上天吗？\"**乎**是反问语气词。两个连续的反问层层递进，从\"骗谁\"升级到\"骗天\"。"
+      "en": "Confucius is gravely ill and his disciples have dressed up as ministers to stage a grander household than his rank permits. He rebukes the charade with two escalating rhetorical questions arranged as a **Parallel Sentence**: first asking *whom* he could possibly fool, then escalating to Heaven itself. *Grammatically,* the first question demonstrates **interrogative pronoun object fronting**: when an object is a question pronoun, Classical Chinese moves it *before* the verb, yielding **吾誰欺** (\"I whom deceive?\") with **誰** in the pre-verbal **Object** slot rather than post-verbal *欺誰*. In the second question (**欺天乎**), the subject **吾** is omitted via a **topic-chain** ghost node referring back to clause 1, while non-interrogative **天** (\"Heaven\") stays in normal post-verbal **Object** position before rhetorical **乎**.",
+      "zh": "孔子重病时，弟子门人假扮家臣摆出大夫排场，孔子醒后严词斥责。全句由两个层层递进的反问分句构成**并列句**（Parallel Sentence）：先问\"我欺骗谁呢？\"，再升级到\"难道欺骗上天吗？\"。在句法上，第一分句展示了经典的**疑问代词宾语前置**：疑问代词**誰**作宾语时必须移至动词**欺**之前，构成**吾誰欺**（正常动宾语序应为\"欺誰\"）。第二分句**欺天乎**通过话题链省略了主语**[吾]**（回指前句的\"吾\"），而普通名词**天**不是疑问词，因此恢复常规动后**宾语**位置，并由反问助词**乎**收束。"
     },
     "tree": {
       "id": "cc27-root",
       "role": "Sentence",
       "children": [
         {
-          "id": "cc27-q1",
-          "role": "Topic",
-          "subRole": "rhetorical question",
+          "id": "cc27-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc27-wu",
-              "role": "Subject",
-              "text": {
-                "hanzi": "吾",
-                "pinyin": "wú",
-                "translation": "I"
-              },
-              "semanticRole": "Agent"
+              "id": "cc27-c1",
+              "role": "Embedded Clause",
+              "subRole": "rhetorical question",
+              "children": [
+                {
+                  "id": "cc27-wu",
+                  "role": "Subject",
+                  "semanticRole": "Agent",
+                  "text": {
+                    "hanzi": "吾",
+                    "pinyin": "wú",
+                    "translation": "I"
+                  }
+                },
+                {
+                  "id": "cc27-p1",
+                  "role": "Predicate",
+                  "children": [
+                    {
+                      "id": "cc27-shui",
+                      "role": "Object",
+                      "subRole": "fronted object",
+                      "semanticRole": "Patient",
+                      "text": {
+                        "hanzi": "誰",
+                        "pinyin": "shuí",
+                        "translation": "whom"
+                      }
+                    },
+                    {
+                      "id": "cc27-qi1",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "欺",
+                        "pinyin": "qī",
+                        "translation": "deceive"
+                      }
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "id": "cc27-shui",
-              "role": "Pronoun",
-              "subRole": "fronted interrogative object",
-              "text": {
-                "hanzi": "誰",
-                "pinyin": "shuí",
-                "translation": "whom"
-              }
-            },
-            {
-              "id": "cc27-qi1",
-              "role": "Head Verb",
-              "text": {
-                "hanzi": "欺",
-                "pinyin": "qī",
-                "translation": "deceive"
-              }
-            }
-          ],
-          "semanticRole": "Agent"
-        },
-        {
-          "id": "cc27-q2",
-          "role": "Comment",
-          "subRole": "rhetorical question",
-          "children": [
-            {
-              "id": "cc27-qi2",
-              "role": "Head Verb",
-              "text": {
-                "hanzi": "欺",
-                "pinyin": "qī",
-                "translation": "deceive"
-              }
-            },
-            {
-              "id": "cc27-tian",
-              "role": "Object",
-              "text": {
-                "hanzi": "天",
-                "pinyin": "tiān",
-                "translation": "Heaven"
-              },
-              "semanticRole": "Patient"
-            },
-            {
-              "id": "cc27-hu",
-              "role": "Particle",
-              "subRole": "interrogative (rhetorical)",
-              "text": {
-                "hanzi": "乎",
-                "pinyin": "hū",
-                "translation": "(?)"
-              }
+              "id": "cc27-c2",
+              "role": "Embedded Clause",
+              "subRole": "rhetorical question",
+              "children": [
+                {
+                  "id": "cc27-ghost",
+                  "role": "Subject",
+                  "subRole": "topic-chain",
+                  "semanticRole": "Agent",
+                  "isDropped": true,
+                  "impliedText": "吾",
+                  "refersToId": "cc27-wu"
+                },
+                {
+                  "id": "cc27-p2",
+                  "role": "Predicate",
+                  "children": [
+                    {
+                      "id": "cc27-qi2",
+                      "role": "Head Verb",
+                      "text": {
+                        "hanzi": "欺",
+                        "pinyin": "qī",
+                        "translation": "deceive"
+                      }
+                    },
+                    {
+                      "id": "cc27-tian",
+                      "role": "Object",
+                      "semanticRole": "Patient",
+                      "text": {
+                        "hanzi": "天",
+                        "pinyin": "tiān",
+                        "translation": "Heaven"
+                      }
+                    },
+                    {
+                      "id": "cc27-hu",
+                      "role": "Particle",
+                      "subRole": "question particle",
+                      "text": {
+                        "hanzi": "乎",
+                        "pinyin": "hū",
+                        "translation": "(rhetorical ?)"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -3454,61 +3545,75 @@
     "translation": "Employ the people only at the proper time.",
     "explanation": {
       "en": "Confucius advises rulers to be mindful of **agricultural seasons** when conscripting laborers for public works. Demanding corvée labor during planting or harvest would devastate farming families. This seemingly simple maxim encodes a deep Confucian principle: **governance must respect the natural rhythms of ordinary life**. *Grammatically,* **使** (shǐ) is the classical causative verb meaning \"cause / employ / make.\" It creates a **pivotal construction** (兼語句): **民** (mín, \"the people\") is simultaneously the *object* of 使 and the *implied subject* of the action being constrained. This double role is the defining feature of pivotal constructions, identical in structure to the modern 让/叫/派 pattern. **以** (yǐ) is the instrumental coverb meaning \"according to / with,\" and **時** (shí) means \"the [proper] time / season.\" The subject (the ruler) is dropped — classical Chinese freely omits known agents.",
-      "zh": "孔子向统治者进言：要尊重农时。**使**是\"使用/役使\"，**民**是\"百姓\"。**以**是\"按照\"。**时**是\"农时/时令\"。四个字的结构是：使（役使）+ 民（百姓）+ 以（按照）+ 时（时节）。孔子的政治智慧在于：统治者若无视农时强征劳役，百姓就无法耕种→导致饥荒→引发动乱。"
+      "zh": "孔子向执政者进言：征发百姓劳役必须顺应农时。主语（执政者**[君]**）因语境明确而省略。核心动词**使**（役使、派遣）构成典型的**兼语句**：**民**（百姓）是兼语（Pivot），同时充当\"使\"的宾语和后续受时令约束动作的施事主语；**以**是介词（按照），引出**時**（农时时令）。统治者若违背农时强征劳役，便会耽误耕作、动摇国本。"
     },
     "tree": {
       "id": "cc28-root",
       "role": "Sentence",
       "children": [
         {
-          "id": "cc28-vp",
-          "role": "Predicate",
-          "subRole": "pivotal construction",
+          "id": "cc28-ghost",
+          "role": "Topic",
+          "subRole": "pro-drop",
+          "semanticRole": "Causer",
+          "isDropped": true,
+          "impliedText": "君",
+          "refersToId": null
+        },
+        {
+          "id": "cc28-comment",
+          "role": "Comment",
           "children": [
             {
-              "id": "cc28-shi",
-              "role": "Head Verb",
-              "subRole": "causative",
-              "text": {
-                "hanzi": "使",
-                "pinyin": "shǐ",
-                "translation": "employ / cause"
-              }
-            },
-            {
-              "id": "cc28-min",
-              "role": "Pivot",
-              "subRole": "object of 使, subject of action",
-              "text": {
-                "hanzi": "民",
-                "pinyin": "mín",
-                "translation": "the people"
-              }
-            },
-            {
-              "id": "cc28-yi-phrase",
-              "role": "Adjunct",
-              "subRole": "instrumental",
+              "id": "cc28-vp",
+              "role": "Predicate",
+              "subRole": "pivotal",
               "children": [
                 {
-                  "id": "cc28-yi",
-                  "role": "Preposition",
-                  "subRole": "instrumental coverb",
+                  "id": "cc28-shi",
+                  "role": "Head Verb",
+                  "subRole": "causative",
                   "text": {
-                    "hanzi": "以",
-                    "pinyin": "yǐ",
-                    "translation": "according to"
+                    "hanzi": "使",
+                    "pinyin": "shǐ",
+                    "translation": "employ / cause"
                   }
                 },
                 {
-                  "id": "cc28-shi-n",
-                  "role": "Object",
+                  "id": "cc28-min",
+                  "role": "Pivot",
                   "text": {
-                    "hanzi": "時",
-                    "pinyin": "shí",
-                    "translation": "the [proper] time"
+                    "hanzi": "民",
+                    "pinyin": "mín",
+                    "translation": "the people"
                   },
-                  "semanticRole": "Patient"
+                  "semanticRole": "Agent"
+                },
+                {
+                  "id": "cc28-yi-phrase",
+                  "role": "Adjunct",
+                  "subRole": "instrumental",
+                  "children": [
+                    {
+                      "id": "cc28-yi",
+                      "role": "Preposition",
+                      "subRole": "instrumental",
+                      "text": {
+                        "hanzi": "以",
+                        "pinyin": "yǐ",
+                        "translation": "according to"
+                      }
+                    },
+                    {
+                      "id": "cc28-shi-n",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "時",
+                        "pinyin": "shí",
+                        "translation": "the [proper] time"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -3540,7 +3645,7 @@
         {
           "id": "cc29-topic",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc29-fei",
@@ -3560,20 +3665,19 @@
                 "pinyin": "xué",
                 "translation": "learning / study"
               },
-              "semanticRole": "Patient"
+              "semanticRole": "Theme"
             }
-          ],
-          "semanticRole": "Agent"
+          ]
         },
         {
           "id": "cc29-comment",
           "role": "Comment",
-          "subRole": "consequence clause",
+          "subRole": "consequence",
           "children": [
             {
               "id": "cc29-wuyi",
               "role": "Adjunct",
-              "subRole": "negation of means",
+              "subRole": "negation",
               "text": {
                 "hanzi": "無以",
                 "pinyin": "wú yǐ",
@@ -3631,92 +3735,109 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc30-adj",
-          "role": "Adjunct",
-          "subRole": "fusional coverb (= 於何)",
-          "text": {
-            "hanzi": "焉",
-            "pinyin": "yān",
-            "translation": "why / for what purpose"
-          }
+          "id": "cc30-ghost",
+          "role": "Topic",
+          "subRole": "pro-drop",
+          "semanticRole": "Agent",
+          "isDropped": true,
+          "impliedText": "君",
+          "refersToId": null
         },
         {
-          "id": "cc30-pred",
-          "role": "Predicate",
+          "id": "cc30-comment",
+          "role": "Comment",
+          "subRole": "rhetorical question",
           "children": [
             {
-              "id": "cc30-yong",
-              "role": "Head Verb",
+              "id": "cc30-adj",
+              "role": "Adjunct",
+              "subRole": "fusional coverb",
               "text": {
-                "hanzi": "用",
-                "pinyin": "yòng",
-                "translation": "use / is there a use for"
+                "hanzi": "焉",
+                "pinyin": "yān",
+                "translation": "why / for what purpose"
               }
             },
             {
-              "id": "cc30-vp1",
-              "role": "Object",
-              "subRole": "verb phrase as object",
+              "id": "cc30-pred",
+              "role": "Predicate",
               "children": [
                 {
-                  "id": "cc30-wang",
+                  "id": "cc30-yong",
                   "role": "Head Verb",
                   "text": {
-                    "hanzi": "亡",
-                    "pinyin": "wáng",
-                    "translation": "destroy"
+                    "hanzi": "用",
+                    "pinyin": "yòng",
+                    "translation": "use / is there a use for"
                   }
                 },
                 {
-                  "id": "cc30-zheng",
+                  "id": "cc30-vp1",
                   "role": "Object",
-                  "text": {
-                    "hanzi": "鄭",
-                    "pinyin": "Zhèng",
-                    "translation": "Zheng (a state)"
-                  },
-                  "semanticRole": "Patient"
-                }
-              ],
-              "semanticRole": "Patient"
-            },
-            {
-              "id": "cc30-purpose",
-              "role": "Adjunct",
-              "subRole": "purpose",
-              "children": [
-                {
-                  "id": "cc30-yi",
-                  "role": "Particle",
-                  "subRole": "sequential connective",
-                  "text": {
-                    "hanzi": "以",
-                    "pinyin": "yǐ",
-                    "translation": "in order to"
-                  }
-                },
-                {
-                  "id": "cc30-vp2",
-                  "role": "Verb Phrase",
+                  "subRole": "clausal complement",
                   "children": [
                     {
-                      "id": "cc30-pei",
+                      "id": "cc30-wang",
                       "role": "Head Verb",
                       "text": {
-                        "hanzi": "陪",
-                        "pinyin": "péi",
-                        "translation": "strengthen / increase"
+                        "hanzi": "亡",
+                        "pinyin": "wáng",
+                        "translation": "destroy"
+                      },
+                      "subRole": "causative"
+                    },
+                    {
+                      "id": "cc30-zheng",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "鄭",
+                        "pinyin": "Zhèng",
+                        "translation": "Zheng (a state)"
+                      },
+                      "semanticRole": "Patient"
+                    }
+                  ],
+                  "semanticRole": "Patient"
+                },
+                {
+                  "id": "cc30-purpose",
+                  "role": "Adjunct",
+                  "subRole": "purpose",
+                  "children": [
+                    {
+                      "id": "cc30-yi",
+                      "role": "Particle",
+                      "subRole": "purpose",
+                      "text": {
+                        "hanzi": "以",
+                        "pinyin": "yǐ",
+                        "translation": "in order to"
                       }
                     },
                     {
-                      "id": "cc30-lin",
-                      "role": "Object",
-                      "text": {
-                        "hanzi": "鄰",
-                        "pinyin": "lín",
-                        "translation": "a neighbor [state]"
-                      },
-                      "semanticRole": "Patient"
+                      "id": "cc30-vp2",
+                      "role": "Verb Phrase",
+                      "children": [
+                        {
+                          "id": "cc30-pei",
+                          "role": "Head Verb",
+                          "text": {
+                            "hanzi": "陪",
+                            "pinyin": "péi",
+                            "translation": "strengthen / increase"
+                          }
+                        },
+                        {
+                          "id": "cc30-lin",
+                          "role": "Object",
+                          "text": {
+                            "hanzi": "鄰",
+                            "pinyin": "lín",
+                            "translation": "a neighbor [state]"
+                          },
+                          "semanticRole": "Patient"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -3750,7 +3871,7 @@
         {
           "id": "cc31-qf",
           "role": "Adjunct",
-          "subRole": "discourse",
+          "subRole": "modal",
           "text": {
             "hanzi": "且夫",
             "pinyin": "qiě fú",
@@ -3760,7 +3881,7 @@
         {
           "id": "cc31-cond",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc31-topic1",
@@ -3841,7 +3962,7 @@
             {
               "id": "cc31-ze",
               "role": "Adjunct",
-              "subRole": "conditional consequence",
+              "subRole": "consequence",
               "text": {
                 "hanzi": "則",
                 "pinyin": "zé",
@@ -3962,12 +4083,12 @@
         {
           "id": "cc32-cond",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc32-gou",
               "role": "Adjunct",
-              "subRole": "conditional clause",
+              "subRole": "conditional",
               "text": {
                 "hanzi": "苟",
                 "pinyin": "gǒu",
@@ -3990,7 +4111,8 @@
                 "hanzi": "民",
                 "pinyin": "mín",
                 "translation": "people"
-              }
+              },
+              "semanticRole": "Theme"
             }
           ]
         },
@@ -4002,7 +4124,7 @@
             {
               "id": "cc32-he",
               "role": "Object",
-              "subRole": "fronted interrogative",
+              "subRole": "fronted object",
               "text": {
                 "hanzi": "何",
                 "pinyin": "hé",
@@ -4034,13 +4156,14 @@
                 "hanzi": "君",
                 "pinyin": "jūn",
                 "translation": "ruler"
-              }
+              },
+              "semanticRole": "Theme"
             }
           ]
         }
       ]
     },
-    "author": "Anonymous (Warring States period)",
+    "author": "Liu Xiang (comp.)",
     "relatedIds": [
       "cc31",
       "cc34"
@@ -4055,8 +4178,8 @@
     "translation": "The King of Qin sent someone to say to Lord Anling.",
     "source": "《戰國策》· 趙策",
     "explanation": {
-      "en": "A classic **pivotal construction** using **使** (\"send/cause\"). This is exactly the same structure as modern 妈妈让我去买牛奶 — the person being sent (**人**) is the pivot noun playing two roles: object of 使 and subject of the embedded action. The embedded VP chains two verbs: **謂** (\"say to/address\") takes 安陵君 as its object, then **曰** (\"say/spoke thus\") follows. Cross-reference modern pivotal s32. **使** is tagged as `Head Verb (causative)` in the tree — it is the verb that initiates the entire causative chain.",
-      "zh": "经典**兼语式**，用**使**（派遣）。**人**是兼语：既是\"使\"的宾语，又是后续动作的主语。内嵌VP串联两个动词：**謂**（对…说）接宾语安陵君，**曰**（说道）跟随其后。**使**在树中标记为`Head Verb (causative)`——它是启动整个使动链的动词。"
+      "en": "A classic **pivotal construction** using **使** (\"send/cause\"). This is exactly the same structure as modern 妈妈让我去买牛奶 — the person being sent (**人**) is the pivot noun playing two roles: object of 使 and subject of the embedded action. The embedded VP chains two verbs: **謂** (\"say to/address\") takes 安陵君 as its object, then **曰** (\"say/spoke thus\") follows. Cross-reference modern pivotal s32. **使** is tagged as **Head Verb (causative)** in the tree — it is the verb that initiates the entire causative chain.",
+      "zh": "经典**兼语式**，用**使**（派遣）。**人**是兼语：既是\"使\"的宾语，又是后续动作的主语。内嵌VP串联两个动词：**謂**（对…说）接宾语安陵君，**曰**（说道）跟随其后。**使**在树中标记为**Head Verb (causative)**——它是启动整个使动链的动词。"
     },
     "tree": {
       "id": "cc33-root",
@@ -4107,8 +4230,7 @@
               "children": [
                 {
                   "id": "cc33-ren",
-                  "role": "Subject",
-                  "subRole": "pivot",
+                  "role": "Pivot",
                   "semanticRole": "Agent",
                   "text": {
                     "hanzi": "人",
@@ -4119,7 +4241,7 @@
                 {
                   "id": "cc33-vp",
                   "role": "Verb Phrase",
-                  "subRole": "serial verbs",
+                  "subRole": "serial verb",
                   "children": [
                     {
                       "id": "cc33-wei",
@@ -4137,7 +4259,8 @@
                         "hanzi": "安陵君",
                         "pinyin": "Ānlíng jūn",
                         "translation": "Lord Anling"
-                      }
+                      },
+                      "semanticRole": "Patient"
                     },
                     {
                       "id": "cc33-yue",
@@ -4146,8 +4269,7 @@
                         "hanzi": "曰",
                         "pinyin": "yuē",
                         "translation": "say/spoke thus"
-                      },
-                      "subRole": "quotative"
+                      }
                     }
                   ]
                 }
@@ -4157,7 +4279,7 @@
         }
       ]
     },
-    "author": "Anonymous (Warring States period)",
+    "author": "Liu Xiang (comp.)",
     "relatedIds": [
       "cc48",
       "cc43"
@@ -4172,8 +4294,8 @@
     "translation": "If one is confused but does not follow a teacher, those confusions will ultimately never be resolved.",
     "source": "《師說》",
     "explanation": {
-      "en": "An **implicit conditional** — no 若/苟/則 marker, but the logical structure is clearly \"if X, then Y.\" The first clause is the condition: 惑(be confused) **而**(contrastive: \"but\") 不從師(not follow a teacher). The second clause is the consequence: **其**(those, referring back to 惑) 為惑也 (where **為** is tagged `Head Verb (copulative)` — a linking verb meaning \"constitutes\")(being confusion) 終不解矣(ultimately never resolved). This gives the Conditionals category a gradient: cc31 (explicit 則), cc32 (苟), cc34 (implicit).",
-      "zh": "**隐含条件句**——没有若/苟/則标记，但逻辑结构明确是\"如果X，则Y\"。第一分句是条件：惑（困惑）**而**（转折）不從師。第二分句是结果：**其**（回指\"惑\"）為惑也（**為**标记为`Head Verb (copulative)`，系动词，意为\"构成\"）終不解矣。"
+      "en": "An **implicit conditional** — no 若/苟/則 marker, but the logical structure is clearly \"if X, then Y.\" The first clause is the condition: 惑(be confused) **而**(contrastive: \"but\") 不從師(not follow a teacher). The second clause is the consequence: **其**(those, referring back to 惑) 為惑也 (where **為** is tagged **Head Verb (copulative)** — a linking verb meaning \"constitutes\")(being confusion) 終不解矣(ultimately never resolved). This gives the Conditionals category a gradient: cc31 (explicit 則), cc32 (苟), cc34 (implicit).",
+      "zh": "**隐含条件句**——没有若/苟/則标记，但逻辑结构明确是\"如果X，则Y\"。第一分句是条件：惑（困惑）**而**（转折）不從師。第二分句是结果：**其**（回指\"惑\"）為惑也（**為**标记为**Head Verb (copulative)**，系动词，意为\"构成\"）終不解矣。"
     },
     "tree": {
       "id": "cc34-root",
@@ -4182,7 +4304,7 @@
         {
           "id": "cc34-cond",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc34-ghost",
@@ -4208,8 +4330,8 @@
                 },
                 {
                   "id": "cc34-er",
-                  "role": "Adjunct",
-                  "subRole": "contrastive",
+                  "role": "Particle",
+                  "subRole": "contrastive connective",
                   "text": {
                     "hanzi": "而",
                     "pinyin": "ér",
@@ -4266,7 +4388,6 @@
                 {
                   "id": "cc34-qi",
                   "role": "Attributive",
-                  "refersToId": "cc34-huo1",
                   "text": {
                     "hanzi": "其",
                     "pinyin": "qí",
@@ -4281,7 +4402,7 @@
                     "pinyin": "wéi",
                     "translation": "being"
                   },
-                  "subRole": "copulative"
+                  "subRole": "quasi-copula"
                 },
                 {
                   "id": "cc34-huo2",
@@ -4340,7 +4461,7 @@
                 {
                   "id": "cc34-yi",
                   "role": "Particle",
-                  "subRole": "assertive",
+                  "subRole": "sentence-final",
                   "text": {
                     "hanzi": "矣",
                     "pinyin": "yǐ",
@@ -4392,7 +4513,6 @@
             {
               "id": "cc35-shi",
               "role": "Object",
-              "subRole": "demonstrative pronoun",
               "refersToId": "cc35-t",
               "text": {
                 "hanzi": "是",
@@ -4437,8 +4557,8 @@
     "translation": "If a great man cannot feed himself, how can he feed others?",
     "source": "《史記》· 項羽本紀",
     "explanation": {
-      "en": "The tree reveals a **fronted interrogative adverb**: **安** (\"how\") sits at clause-initial position, where modern Chinese would place it after the topic (怎么能…). The parallel structure between clause 1 (不能自食, with 不 in normal position) and clause 2 (安能食人, with 安 fronted) makes the displacement visible by contrast. Note that **安** is the classical ancestor of modern **怎么**.",
-      "zh": "树揭示了**前置疑问副词**：**安**（\"怎么\"）位于分句开头，现代汉语中它应在主语之后。两个分句的并列结构（不能自食 vs 安能食人）通过对比使前置清晰可见。**安**是现代**怎么**的文言祖先。"
+      "en": "This sentence pairs **reflexive pronoun object fronting** in the first clause with a **fronted interrogative adverb** in the second. In **不能自食** (\"cannot feed oneself\"), the reflexive pronoun **自** (\"oneself\") is the object of **食** (\"feed\"), yet Classical Chinese fronts reflexive pronouns directly before the verb instead of placing them post-verbally. In **安能食人** (\"how can one feed others?\"), **安** (\"how\") is an interrogative adverbial **Adjunct** standing before modal **能**, while ordinary noun **人** (\"others\") stays in the canonical post-verbal **Object** slot.",
+      "zh": "本句在前后两个分句中形成精妙的语序对照：前半句**不能自食**展示了**反身代词宾语前置**——反身代词**自**（「自己」）作动词**食**（「养活」）的宾语时，必须移至动词之前；后半句**安能食人**中的**安**（「怎么」）则是位于能愿动词**能**之前的疑问副词**状语**，而普通名词**人**仍保留在常规的动词后**宾语**位置。两相对比，可以清楚区分前置宾语（**自**）与前置疑问状语（**安**）。"
     },
     "tree": {
       "id": "cc36-root",
@@ -4457,7 +4577,6 @@
         {
           "id": "cc36-c1",
           "role": "Comment",
-          "subRole": "thesis clause",
           "children": [
             {
               "id": "cc36-bu",
@@ -4481,13 +4600,14 @@
             },
             {
               "id": "cc36-zi",
-              "role": "Adjunct",
-              "subRole": "reflexive",
+              "role": "Object",
+              "subRole": "fronted object",
               "text": {
                 "hanzi": "自",
                 "pinyin": "zì",
                 "translation": "self"
-              }
+              },
+              "semanticRole": "Patient"
             },
             {
               "id": "cc36-shi1",
@@ -4508,7 +4628,7 @@
             {
               "id": "cc36-an",
               "role": "Adjunct",
-              "subRole": "fronted interrogative",
+              "subRole": "rhetorical question",
               "text": {
                 "hanzi": "安",
                 "pinyin": "ān",
@@ -4541,7 +4661,8 @@
                 "hanzi": "人",
                 "pinyin": "rén",
                 "translation": "others"
-              }
+              },
+              "semanticRole": "Patient"
             }
           ]
         }
@@ -4562,7 +4683,7 @@
     "translation": "You cannot discuss the sea with a well-frog — it is confined by its narrow space.",
     "source": "《莊子》· 秋水",
     "explanation": {
-      "en": "The **者** nominalizer wraps an entire complex clause into a single Topic node — the FLS Matryoshka Principle in its purest classical form. The clause 井蛙不可以語於海 (\"one cannot discuss the sea with a well-frog\") has its own subject, negation, potential marker, and coverb phrase, all packed inside 者. The Comment 拘於虛也 (\"confined by narrowness\") explains the reason. Note: 者 here means \"the fact/reason that\" — distinct from cc38's conditional/generic 者.",
+      "en": "The **者** nominalizer wraps an entire complex clause into a single Topic node, demonstrating recursive clause nesting in its purest classical form. The clause 井蛙不可以語於海 (\"one cannot discuss the sea with a well-frog\") has its own subject, negation, modal marker, and coverb phrase, all packed inside **者**. The Comment 拘於虛也 (\"confined by its narrow space\") states the reason. Note that **者** here marks a causal proposition (\"the reason that...\") rather than a person.",
       "zh": "**者**名词化标记将整个复杂从句包裹成单一话题节点。从句\"井蛙不可以語於海\"有自己的主语、否定、能愿和介词短语，全部打包在**者**里面。评论\"拘於虛也\"解释原因。注意：这里的**者**表示\"……的原因\"，与cc38的条件/泛指用法不同。"
     },
     "tree": {
@@ -4666,7 +4787,7 @@
             {
               "id": "cc37-ye",
               "role": "Particle",
-              "subRole": "assertive",
+              "subRole": "sentence-final",
               "text": {
                 "hanzi": "也",
                 "pinyin": "yě",
@@ -4692,8 +4813,8 @@
     "translation": "Whoever wishes to govern their state must first regulate their family.",
     "source": "《禮記》· 大學",
     "explanation": {
-      "en": "Here **者** does NOT mean \"the person who\" (definite) — it means \"whoever/if one\" (generic conditional). The tree looks structurally identical to other 者-nominalized Topics, but the `subRole: conditional nominalizer` marks the different semantic function. Both **其** pronouns (其國, 其家) refer back to the generic person denoted by the 者-Topic — the tree renders these co-reference arcs. Compare cc37-者 (fact/reason) with cc38-者 (conditional/generic).",
-      "zh": "这里**者**不是\"……的人\"（定指），而是\"凡是……的人/如果有人\"（泛指条件）。树的结构与其他者字句相同，但`subRole: conditional nominalizer`标记了不同的语义功能。两个**其**（其國、其家）都回指者字话题中的泛指之人。"
+      "en": "Here **者** does not pick out a single definite individual — it means \"whoever / if anyone\" (a generic conditional topic). Structurally, **欲治其國者** wraps a modal verb phrase inside **者** to establish the Topic frame, and the Comment **先齊其家** states the prerequisite action. Both **其** pronouns (其國, 其家) refer to the generic aspirant denoted by the **者**-Topic, with cross-clause co-reference highlighting linking **其** in the Comment back to the Topic.",
+      "zh": "这里的**者**并非定指某一个人，而是表示「凡是……的人/如果有人」（泛指条件话题）。**欲治其國者**将整个能愿动词短语名词化为话题框架，评论**先齊其家**指出必先完成的条件。句中两个代词**其**（其國、其家）均指代者字话题所确立的泛指之人，悬停评论中的**其**即可看到与话题的跨分句共指高亮。"
     },
     "tree": {
       "id": "cc38-root",
@@ -4730,7 +4851,6 @@
                 {
                   "id": "cc38-qi1",
                   "role": "Attributive",
-                  "refersToId": "cc38-t",
                   "text": {
                     "hanzi": "其",
                     "pinyin": "qí",
@@ -4832,111 +4952,116 @@
     },
     "tree": {
       "id": "cc39-root",
-      "role": "Parallel Sentence",
+      "role": "Sentence",
       "children": [
         {
-          "id": "cc39-c1",
-          "role": "Comment",
+          "id": "cc39-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc39-min",
-              "role": "Topic",
-              "semanticRole": "Theme",
-              "text": {
-                "hanzi": "民",
-                "pinyin": "mín",
-                "translation": "people"
-              }
+              "id": "cc39-c1",
+              "role": "Embedded Clause",
+              "children": [
+                {
+                  "id": "cc39-min",
+                  "role": "Topic",
+                  "semanticRole": "Theme",
+                  "text": {
+                    "hanzi": "民",
+                    "pinyin": "mín",
+                    "translation": "people"
+                  }
+                },
+                {
+                  "id": "cc39-wei1",
+                  "role": "Copula",
+                  "subRole": "quasi-copula",
+                  "text": {
+                    "hanzi": "為",
+                    "pinyin": "wéi",
+                    "translation": "counts as"
+                  }
+                },
+                {
+                  "id": "cc39-gui",
+                  "role": "Predicate",
+                  "text": {
+                    "hanzi": "貴",
+                    "pinyin": "guì",
+                    "translation": "most important"
+                  }
+                }
+              ]
             },
             {
-              "id": "cc39-wei1",
-              "role": "Copula",
-              "subRole": "quasi-copula",
-              "text": {
-                "hanzi": "為",
-                "pinyin": "wéi",
-                "translation": "counts as"
-              }
+              "id": "cc39-c2",
+              "role": "Embedded Clause",
+              "children": [
+                {
+                  "id": "cc39-sheji",
+                  "role": "Topic",
+                  "semanticRole": "Theme",
+                  "text": {
+                    "hanzi": "社稷",
+                    "pinyin": "shè jì",
+                    "translation": "state/altars"
+                  }
+                },
+                {
+                  "id": "cc39-ci",
+                  "role": "Head Verb",
+                  "text": {
+                    "hanzi": "次",
+                    "pinyin": "cì",
+                    "translation": "comes next to"
+                  }
+                },
+                {
+                  "id": "cc39-zhi",
+                  "role": "Object",
+                  "refersToId": "cc39-min",
+                  "text": {
+                    "hanzi": "之",
+                    "pinyin": "zhī",
+                    "translation": "them"
+                  }
+                }
+              ]
             },
             {
-              "id": "cc39-gui",
-              "role": "Predicate",
-              "text": {
-                "hanzi": "貴",
-                "pinyin": "guì",
-                "translation": "most important"
-              }
-            }
-          ]
-        },
-        {
-          "id": "cc39-c2",
-          "role": "Comment",
-          "children": [
-            {
-              "id": "cc39-sheji",
-              "role": "Topic",
-              "semanticRole": "Theme",
-              "text": {
-                "hanzi": "社稷",
-                "pinyin": "shè jì",
-                "translation": "state/altars"
-              }
-            },
-            {
-              "id": "cc39-ci",
-              "role": "Head Verb",
-              "text": {
-                "hanzi": "次",
-                "pinyin": "cì",
-                "translation": "comes next to"
-              }
-            },
-            {
-              "id": "cc39-zhi",
-              "role": "Object",
-              "subRole": "anaphoric pronoun",
-              "refersToId": "cc39-min",
-              "text": {
-                "hanzi": "之",
-                "pinyin": "zhī",
-                "translation": "them"
-              }
-            }
-          ]
-        },
-        {
-          "id": "cc39-c3",
-          "role": "Comment",
-          "children": [
-            {
-              "id": "cc39-jun",
-              "role": "Topic",
-              "semanticRole": "Theme",
-              "text": {
-                "hanzi": "君",
-                "pinyin": "jūn",
-                "translation": "ruler"
-              }
-            },
-            {
-              "id": "cc39-wei2",
-              "role": "Copula",
-              "subRole": "quasi-copula",
-              "text": {
-                "hanzi": "為",
-                "pinyin": "wéi",
-                "translation": "counts as"
-              }
-            },
-            {
-              "id": "cc39-qing",
-              "role": "Predicate",
-              "text": {
-                "hanzi": "輕",
-                "pinyin": "qīng",
-                "translation": "least important"
-              }
+              "id": "cc39-c3",
+              "role": "Embedded Clause",
+              "children": [
+                {
+                  "id": "cc39-jun",
+                  "role": "Topic",
+                  "semanticRole": "Theme",
+                  "text": {
+                    "hanzi": "君",
+                    "pinyin": "jūn",
+                    "translation": "ruler"
+                  }
+                },
+                {
+                  "id": "cc39-wei2",
+                  "role": "Copula",
+                  "subRole": "quasi-copula",
+                  "text": {
+                    "hanzi": "為",
+                    "pinyin": "wéi",
+                    "translation": "counts as"
+                  }
+                },
+                {
+                  "id": "cc39-qing",
+                  "role": "Predicate",
+                  "text": {
+                    "hanzi": "輕",
+                    "pinyin": "qīng",
+                    "translation": "least important"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -4945,7 +5070,8 @@
     "author": "Mencius",
     "relatedIds": [
       "cc52",
-      "cc40"
+      "cc40",
+      "cc53"
     ]
   },
   {
@@ -4965,79 +5091,84 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc40-c1",
-          "role": "Comment",
+          "id": "cc40-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc40-jj",
-              "role": "Topic",
-              "semanticRole": "Theme",
-              "text": {
-                "hanzi": "蒹葭",
-                "pinyin": "jiān jiā",
-                "translation": "reeds"
-              }
-            },
-            {
-              "id": "cc40-cc",
-              "role": "Predicate",
-              "subRole": "reduplicated stative",
-              "text": {
-                "hanzi": "蒼蒼",
-                "pinyin": "cāng cāng",
-                "translation": "lush and green"
-              }
-            }
-          ]
-        },
-        {
-          "id": "cc40-c2",
-          "role": "Comment",
-          "children": [
-            {
-              "id": "cc40-bl",
-              "role": "Topic",
-              "semanticRole": "Theme",
+              "id": "cc40-c1",
+              "role": "Embedded Clause",
               "children": [
                 {
-                  "id": "cc40-bai",
-                  "role": "Attributive",
+                  "id": "cc40-jj",
+                  "role": "Topic",
+                  "semanticRole": "Theme",
                   "text": {
-                    "hanzi": "白",
-                    "pinyin": "bái",
-                    "translation": "white"
+                    "hanzi": "蒹葭",
+                    "pinyin": "jiān jiā",
+                    "translation": "reeds"
                   }
                 },
                 {
-                  "id": "cc40-lu",
-                  "role": "Head Noun",
+                  "id": "cc40-cc",
+                  "role": "Predicate",
+                  "subRole": "adjectival predicate",
                   "text": {
-                    "hanzi": "露",
-                    "pinyin": "lù",
-                    "translation": "dew"
+                    "hanzi": "蒼蒼",
+                    "pinyin": "cāng cāng",
+                    "translation": "lush and green"
                   }
                 }
               ]
             },
             {
-              "id": "cc40-wei",
-              "role": "Head Verb",
-              "subRole": "transformative",
-              "text": {
-                "hanzi": "為",
-                "pinyin": "wéi",
-                "translation": "become"
-              }
-            },
-            {
-              "id": "cc40-shuang",
-              "role": "Complement",
-              "subRole": "resultative",
-              "text": {
-                "hanzi": "霜",
-                "pinyin": "shuāng",
-                "translation": "frost"
-              }
+              "id": "cc40-c2",
+              "role": "Embedded Clause",
+              "children": [
+                {
+                  "id": "cc40-bl",
+                  "role": "Topic",
+                  "semanticRole": "Theme",
+                  "children": [
+                    {
+                      "id": "cc40-bai",
+                      "role": "Attributive",
+                      "text": {
+                        "hanzi": "白",
+                        "pinyin": "bái",
+                        "translation": "white"
+                      }
+                    },
+                    {
+                      "id": "cc40-lu",
+                      "role": "Head Noun",
+                      "text": {
+                        "hanzi": "露",
+                        "pinyin": "lù",
+                        "translation": "dew"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "cc40-wei",
+                  "role": "Head Verb",
+                  "text": {
+                    "hanzi": "為",
+                    "pinyin": "wéi",
+                    "translation": "become"
+                  }
+                },
+                {
+                  "id": "cc40-shuang",
+                  "role": "Complement",
+                  "subRole": "resultative",
+                  "text": {
+                    "hanzi": "霜",
+                    "pinyin": "shuāng",
+                    "translation": "frost"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -5082,7 +5213,7 @@
             {
               "id": "cc41-wei",
               "role": "Head Verb",
-              "subRole": "passive marker",
+              "subRole": "passive",
               "text": {
                 "hanzi": "為",
                 "pinyin": "wéi",
@@ -5096,7 +5227,6 @@
                 {
                   "id": "cc41-ren",
                   "role": "Subject",
-                  "subRole": "agent",
                   "semanticRole": "Agent",
                   "text": {
                     "hanzi": "人",
@@ -5111,7 +5241,7 @@
                     {
                       "id": "cc41-suo",
                       "role": "Particle",
-                      "subRole": "nominalizer",
+                      "subRole": "object nominalizer",
                       "text": {
                         "hanzi": "所",
                         "pinyin": "suǒ",
@@ -5160,12 +5290,12 @@
         {
           "id": "cc42-cond",
           "role": "Topic",
-          "subRole": "conditional clause",
+          "subRole": "conditional",
           "children": [
             {
               "id": "cc42-ruo",
               "role": "Adjunct",
-              "subRole": "conditional clause",
+              "subRole": "conditional",
               "text": {
                 "hanzi": "若",
                 "pinyin": "ruò",
@@ -5183,7 +5313,8 @@
                     "hanzi": "亡",
                     "pinyin": "wáng",
                     "translation": "destroy"
-                  }
+                  },
+                  "subRole": "causative"
                 },
                 {
                   "id": "cc42-zheng",
@@ -5192,14 +5323,15 @@
                     "hanzi": "鄭",
                     "pinyin": "Zhèng",
                     "translation": "Zheng"
-                  }
+                  },
+                  "semanticRole": "Patient"
                 }
               ]
             },
             {
               "id": "cc42-er",
-              "role": "Adjunct",
-              "subRole": "sequential",
+              "role": "Particle",
+              "subRole": "sequential connective",
               "text": {
                 "hanzi": "而",
                 "pinyin": "ér",
@@ -5226,12 +5358,13 @@
                     "hanzi": "益",
                     "pinyin": "yì",
                     "translation": "benefit"
-                  }
+                  },
+                  "semanticRole": "Theme"
                 },
                 {
                   "id": "cc42-pp",
                   "role": "Adjunct",
-                  "subRole": "benefactive",
+                  "subRole": "target",
                   "text": {
                     "hanzi": "於君",
                     "pinyin": "yú jūn",
@@ -5291,7 +5424,8 @@
                 "hanzi": "執事",
                 "pinyin": "zhí shì",
                 "translation": "your office"
-              }
+              },
+              "semanticRole": "Patient"
             }
           ]
         }
@@ -5320,94 +5454,102 @@
       "role": "Sentence",
       "children": [
         {
-          "id": "cc43-c1",
-          "role": "Comment",
+          "id": "cc43-parallel",
+          "role": "Parallel Sentence",
           "children": [
             {
-              "id": "cc43-t1",
-              "role": "Topic",
-              "semanticRole": "Causer",
-              "text": {
-                "hanzi": "憂勞",
-                "pinyin": "yōu láo",
-                "translation": "worry and toil"
-              }
+              "id": "cc43-c1",
+              "role": "Embedded Clause",
+              "children": [
+                {
+                  "id": "cc43-t1",
+                  "role": "Topic",
+                  "semanticRole": "Causer",
+                  "text": {
+                    "hanzi": "憂勞",
+                    "pinyin": "yōu láo",
+                    "translation": "worry and toil"
+                  }
+                },
+                {
+                  "id": "cc43-keyi1",
+                  "role": "Adjunct",
+                  "subRole": "modal",
+                  "text": {
+                    "hanzi": "可以",
+                    "pinyin": "kě yǐ",
+                    "translation": "can"
+                  }
+                },
+                {
+                  "id": "cc43-xing",
+                  "role": "Head Verb",
+                  "subRole": "causative",
+                  "text": {
+                    "hanzi": "興",
+                    "pinyin": "xīng",
+                    "translation": "cause to prosper"
+                  }
+                },
+                {
+                  "id": "cc43-guo",
+                  "role": "Object",
+                  "semanticRole": "Patient",
+                  "text": {
+                    "hanzi": "國",
+                    "pinyin": "guó",
+                    "translation": "state"
+                  }
+                }
+              ],
+              "subRole": "contrast"
             },
             {
-              "id": "cc43-keyi1",
-              "role": "Adjunct",
-              "subRole": "modal",
-              "text": {
-                "hanzi": "可以",
-                "pinyin": "kě yǐ",
-                "translation": "can"
-              }
-            },
-            {
-              "id": "cc43-xing",
-              "role": "Head Verb",
-              "subRole": "causative intransitive",
-              "text": {
-                "hanzi": "興",
-                "pinyin": "xīng",
-                "translation": "cause to prosper"
-              }
-            },
-            {
-              "id": "cc43-guo",
-              "role": "Object",
-              "semanticRole": "Patient",
-              "text": {
-                "hanzi": "國",
-                "pinyin": "guó",
-                "translation": "state"
-              }
-            }
-          ]
-        },
-        {
-          "id": "cc43-c2",
-          "role": "Comment",
-          "children": [
-            {
-              "id": "cc43-t2",
-              "role": "Topic",
-              "semanticRole": "Causer",
-              "text": {
-                "hanzi": "逸豫",
-                "pinyin": "yì yù",
-                "translation": "ease and pleasure"
-              }
-            },
-            {
-              "id": "cc43-keyi2",
-              "role": "Adjunct",
-              "subRole": "modal",
-              "text": {
-                "hanzi": "可以",
-                "pinyin": "kě yǐ",
-                "translation": "can"
-              }
-            },
-            {
-              "id": "cc43-wang",
-              "role": "Head Verb",
-              "subRole": "causative intransitive",
-              "text": {
-                "hanzi": "亡",
-                "pinyin": "wáng",
-                "translation": "cause to perish"
-              }
-            },
-            {
-              "id": "cc43-shen",
-              "role": "Object",
-              "semanticRole": "Patient",
-              "text": {
-                "hanzi": "身",
-                "pinyin": "shēn",
-                "translation": "oneself"
-              }
+              "id": "cc43-c2",
+              "role": "Embedded Clause",
+              "children": [
+                {
+                  "id": "cc43-t2",
+                  "role": "Topic",
+                  "semanticRole": "Causer",
+                  "text": {
+                    "hanzi": "逸豫",
+                    "pinyin": "yì yù",
+                    "translation": "ease and pleasure"
+                  }
+                },
+                {
+                  "id": "cc43-keyi2",
+                  "role": "Adjunct",
+                  "subRole": "modal",
+                  "text": {
+                    "hanzi": "可以",
+                    "pinyin": "kě yǐ",
+                    "translation": "can"
+                  }
+                },
+                {
+                  "id": "cc43-wang",
+                  "role": "Head Verb",
+                  "subRole": "causative",
+                  "text": {
+                    "hanzi": "亡",
+                    "pinyin": "wáng",
+                    "translation": "cause to perish"
+                  }
+                },
+                {
+                  "id": "cc43-shen",
+                  "role": "Object",
+                  "semanticRole": "Patient",
+                  "text": {
+                    "hanzi": "身",
+                    "pinyin": "shēn",
+                    "translation": "oneself"
+                  }
+                }
+              ],
+              "subRole": "contrast"
             }
           ]
         }
@@ -5422,7 +5564,7 @@
   {
     "id": "cc44",
     "category": "Classical Passive (為…所…)",
-    "source": "《孟子·滕文公上》",
+    "source": "《孟子》· 滕文公上",
     "author": "Mencius",
     "chinese": "勞力者治於人。",
     "pinyin": "Láo lì zhě zhì yú rén.",
@@ -5442,7 +5584,7 @@
             {
               "id": "cc44-t-subj",
               "role": "Subject",
-              "subRole": "者-nominalization",
+              "subRole": "nominalization",
               "semanticRole": "Patient",
               "children": [
                 {
@@ -5461,7 +5603,8 @@
                     "hanzi": "力",
                     "pinyin": "lì",
                     "translation": "strength"
-                  }
+                  },
+                  "semanticRole": "Theme"
                 },
                 {
                   "id": "cc44-t-zhe",
@@ -5484,7 +5627,7 @@
             {
               "id": "cc44-c-v",
               "role": "Head Verb",
-              "subRole": "passive marker",
+              "subRole": "passive",
               "text": {
                 "hanzi": "治",
                 "pinyin": "zhì",
@@ -5494,7 +5637,7 @@
             {
               "id": "cc44-c-comp",
               "role": "Complement",
-              "subRole": "於-phrase (source/cause)",
+              "subRole": "source",
               "children": [
                 {
                   "id": "cc44-c-prep",
@@ -5503,7 +5646,8 @@
                     "hanzi": "於",
                     "pinyin": "yú",
                     "translation": "by"
-                  }
+                  },
+                  "subRole": "agentive coverb"
                 },
                 {
                   "id": "cc44-c-n",
@@ -5529,7 +5673,7 @@
   {
     "id": "cc45",
     "category": "Classical Passive (為…所…)",
-    "source": "《孟子·盡心下》",
+    "source": "《孟子》· 盡心下",
     "author": "Mencius",
     "chinese": "盆成括見殺。",
     "pinyin": "Pénchéng Guā jiàn shā.",
@@ -5565,12 +5709,12 @@
             {
               "id": "cc45-c-vp",
               "role": "Verb Phrase",
-              "subRole": "passive verbal",
+              "subRole": "passive",
               "children": [
                 {
                   "id": "cc45-c-v1",
                   "role": "Head Verb",
-                  "subRole": "passive marker",
+                  "subRole": "passive",
                   "text": {
                     "hanzi": "見",
                     "pinyin": "jiàn",
@@ -5600,7 +5744,7 @@
   {
     "id": "cc46",
     "category": "Classical Passive (為…所…)",
-    "source": "《莊子·秋水》",
+    "source": "《莊子》· 秋水",
     "author": "Zhuangzi",
     "chinese": "吾常見笑於大方之家。",
     "pinyin": "Wú cháng jiàn xiào yú dà fāng zhī jiā.",
@@ -5646,12 +5790,12 @@
             {
               "id": "cc46-c-vp",
               "role": "Verb Phrase",
-              "subRole": "passive verbal",
+              "subRole": "passive",
               "children": [
                 {
                   "id": "cc46-c-v1",
                   "role": "Head Verb",
-                  "subRole": "passive marker",
+                  "subRole": "passive",
                   "text": {
                     "hanzi": "見",
                     "pinyin": "jiàn",
@@ -5672,7 +5816,7 @@
             {
               "id": "cc46-c-comp",
               "role": "Complement",
-              "subRole": "於-phrase (source/cause)",
+              "subRole": "source",
               "children": [
                 {
                   "id": "cc46-c-prep",
@@ -5681,7 +5825,8 @@
                     "hanzi": "於",
                     "pinyin": "yú",
                     "translation": "by"
-                  }
+                  },
+                  "subRole": "agentive coverb"
                 },
                 {
                   "id": "cc46-c-np",
@@ -5738,7 +5883,7 @@
   {
     "id": "cc47",
     "category": "Classical Causatives (使/令)",
-    "source": "《孟子·告子下》",
+    "source": "《孟子》· 告子下",
     "author": "Mencius",
     "chinese": "必先苦其心志，勞其筋骨。",
     "pinyin": "Bì xiān kǔ qí xīn zhì, láo qí jīn gǔ.",
@@ -5763,12 +5908,12 @@
         {
           "id": "cc47-comment",
           "role": "Comment",
-          "subRole": "sequential clauses",
+          "subRole": "sequential",
           "children": [
             {
               "id": "cc47-c-adv1",
               "role": "Adjunct",
-              "subRole": "certainty",
+              "subRole": "modal",
               "text": {
                 "hanzi": "必",
                 "pinyin": "bì",
@@ -5792,7 +5937,7 @@
                 {
                   "id": "cc47-c-v1",
                   "role": "Head Verb",
-                  "subRole": "causative intransitive",
+                  "subRole": "causative",
                   "text": {
                     "hanzi": "苦",
                     "pinyin": "kǔ",
@@ -5833,7 +5978,7 @@
                 {
                   "id": "cc47-c-v2",
                   "role": "Head Verb",
-                  "subRole": "causative intransitive",
+                  "subRole": "causative",
                   "text": {
                     "hanzi": "勞",
                     "pinyin": "láo",
@@ -5879,8 +6024,8 @@
   {
     "id": "cc48",
     "category": "Classical Causatives (使/令)",
-    "source": "《戰國策·楚策一》",
-    "author": "Liu Xiang",
+    "source": "《戰國策》· 楚策一",
+    "author": "Liu Xiang (comp.)",
     "chinese": "天帝使我長百獸。",
     "pinyin": "Tiān dì shǐ wǒ zhǎng bǎi shòu.",
     "translation": "The Emperor of Heaven made me rule over all beasts.",
@@ -5915,7 +6060,7 @@
             {
               "id": "cc48-c-pred",
               "role": "Predicate",
-              "subRole": "pivotal construction",
+              "subRole": "pivotal",
               "children": [
                 {
                   "id": "cc48-c-v1",
@@ -5930,7 +6075,6 @@
                 {
                   "id": "cc48-c-pivot",
                   "role": "Pivot",
-                  "subRole": "object of 使, subject of action",
                   "text": {
                     "hanzi": "我",
                     "pinyin": "wǒ",
@@ -5992,115 +6136,78 @@
   {
     "id": "cc49",
     "category": "Object Fronting (賓語前置)",
-    "source": "《論語·子罕》",
+    "source": "《論語》· 憲問篇",
     "author": "Confucius",
-    "chinese": "吾誰欺？欺天乎？",
-    "pinyin": "Wú shéi qī? Qī tiān hū?",
-    "translation": "Whom do I deceive? Do I deceive Heaven?",
+    "chinese": "莫我知也夫！",
+    "pinyin": "Mò wǒ zhī yě fú!",
+    "translation": "Alas, there is no one who understands me!",
     "explanation": {
-      "en": "This classical structure demonstrates interrogative object fronting. In an interrogative sentence (a question), if the object is an interrogative pronoun like 誰 (shéi, 'whom' or 'who'), it must be placed before the verb instead of after it. Thus, rather than the expected '吾欺誰？' (I deceive whom?), Classical Chinese syntax dictates '吾誰欺？' (I whom deceive?). The second clause, '欺天乎' (deceive Heaven), restores normal SVO order because the object '天' is a regular noun, not a question word.",
-      "zh": "這個文言結構展示了疑問代詞賓語前置。在疑問句中，如果賓語是疑問代詞，如「誰」，它必須放在動詞之前而不是之後。因此，文言文的語法規定是「吾誰欺？」（我誰欺騙？），而不是預期的「吾欺誰？」。第二個分句「欺天乎」恢復了正常的SVO語序，因為賓語「天」是一個普通名詞，而不是疑問詞。"
+      "en": "Confucius sighs that no contemporary truly grasps his moral mission, before concluding in the next line that Heaven alone understands him. *Grammatically,* this quote is a canonical example of **negative pronoun object fronting** triggered by **莫** (mò, \"no one\"). In Classical Chinese, **莫** serves as an indefinite negative subject/topic pronoun (\"nobody\"), and whenever a negated predicate governs a pronoun object, that pronoun moves *before* the verb. Rather than *莫知我*, Classical syntax requires **莫我知**, placing **我** (\"me\") in the pre-verbal **Object** slot ahead of **知** (\"understand\"). Sentence-final declarative **也** and exclamatory **夫** (fú) stack together to close the lament.",
+      "zh": "孔子感叹世间无人真正理解自己的志向（下文紧接「知我者其天乎」）。在句法上，这是由无定代词性否定词**莫**（「没有人」）触发**否定句代词宾语前置**的经典名句。**莫**在句首充当泛指否定话题（「无人」）；古汉语否定句中代词作宾语时必须移至动词之前，因此不说「莫知我」，而说**莫我知**——代词**我**占据动词**知**（「了解」）之前的**宾语**位置。句末叠用判断助词**也**与感叹助词**夫**（fú），寄托深沉的叹惋。"
     },
     "tree": {
       "id": "cc49-root",
       "role": "Sentence",
       "children": [
         {
-          "id": "cc49-parallel",
-          "role": "Parallel Sentence",
+          "id": "cc49-topic",
+          "role": "Topic",
+          "semanticRole": "Experiencer",
           "children": [
             {
-              "id": "cc49-c1",
-              "role": "Embedded Clause",
-              "children": [
-                {
-                  "id": "cc49-c1-subj",
-                  "role": "Subject",
-                  "text": {
-                    "hanzi": "吾",
-                    "pinyin": "wú",
-                    "translation": "I"
-                  },
-                  "semanticRole": "Agent"
-                },
-                {
-                  "id": "cc49-c1-pred",
-                  "role": "Predicate",
-                  "children": [
-                    {
-                      "id": "cc49-c1-obj",
-                      "role": "Object",
-                      "subRole": "fronted interrogative",
-                      "text": {
-                        "hanzi": "誰",
-                        "pinyin": "shéi",
-                        "translation": "whom"
-                      },
-                      "semanticRole": "Patient"
-                    },
-                    {
-                      "id": "cc49-c1-v",
-                      "role": "Head Verb",
-                      "text": {
-                        "hanzi": "欺",
-                        "pinyin": "qī",
-                        "translation": "deceive"
-                      }
-                    }
-                  ]
-                }
-              ]
+              "id": "cc49-mo",
+              "role": "Pronoun",
+              "text": {
+                "hanzi": "莫",
+                "pinyin": "mò",
+                "translation": "no one"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cc49-comment",
+          "role": "Comment",
+          "children": [
+            {
+              "id": "cc49-obj",
+              "role": "Object",
+              "subRole": "fronted object",
+              "semanticRole": "Theme",
+              "text": {
+                "hanzi": "我",
+                "pinyin": "wǒ",
+                "translation": "me"
+              }
             },
             {
-              "id": "cc49-c2",
-              "role": "Embedded Clause",
-              "subRole": "rhetorical question",
-              "children": [
-                {
-                  "id": "cc49-c2-subj",
-                  "role": "Subject",
-                  "subRole": "topic-chain",
-                  "isDropped": true,
-                  "refersToId": "cc49-c1-subj",
-                  "impliedText": "吾",
-                  "semanticRole": "Agent"
-                },
-                {
-                  "id": "cc49-c2-pred",
-                  "role": "Predicate",
-                  "children": [
-                    {
-                      "id": "cc49-c2-v",
-                      "role": "Head Verb",
-                      "text": {
-                        "hanzi": "欺",
-                        "pinyin": "qī",
-                        "translation": "deceive"
-                      }
-                    },
-                    {
-                      "id": "cc49-c2-obj",
-                      "role": "Object",
-                      "text": {
-                        "hanzi": "天",
-                        "pinyin": "tiān",
-                        "translation": "Heaven"
-                      },
-                      "semanticRole": "Patient"
-                    },
-                    {
-                      "id": "cc49-c2-hu",
-                      "role": "Particle",
-                      "subRole": "interrogative (rhetorical)",
-                      "text": {
-                        "hanzi": "乎",
-                        "pinyin": "hū",
-                        "translation": "(question particle)"
-                      }
-                    }
-                  ]
-                }
-              ]
+              "id": "cc49-v",
+              "role": "Head Verb",
+              "text": {
+                "hanzi": "知",
+                "pinyin": "zhī",
+                "translation": "understand"
+              }
+            },
+            {
+              "id": "cc49-ye",
+              "role": "Particle",
+              "subRole": "sentence-final",
+              "text": {
+                "hanzi": "也",
+                "pinyin": "yě",
+                "translation": "(assertion)"
+              }
+            },
+            {
+              "id": "cc49-fu",
+              "role": "Particle",
+              "subRole": "sentence-final",
+              "text": {
+                "hanzi": "夫",
+                "pinyin": "fú",
+                "translation": "alas!"
+              }
             }
           ]
         }
@@ -6114,7 +6221,7 @@
   {
     "id": "cc50",
     "category": "Object Fronting (賓語前置)",
-    "source": "《論語·子罕》",
+    "source": "《論語》· 子罕篇",
     "author": "Confucius",
     "chinese": "何陋之有？",
     "pinyin": "Hé lòu zhī yǒu?",
@@ -6144,12 +6251,11 @@
             {
               "id": "cc50-c-obj",
               "role": "Object",
-              "subRole": "fronted interrogative",
+              "subRole": "fronted object",
               "children": [
                 {
                   "id": "cc50-c-attr",
                   "role": "Attributive",
-                  "subRole": "interrogative",
                   "text": {
                     "hanzi": "何",
                     "pinyin": "hé",
@@ -6164,19 +6270,19 @@
                     "pinyin": "lòu",
                     "translation": "crudeness"
                   }
-                },
-                {
-                  "id": "cc50-c-zhi",
-                  "role": "Particle",
-                  "subRole": "emphatic fronting",
-                  "text": {
-                    "hanzi": "之",
-                    "pinyin": "zhī",
-                    "translation": "(fronting marker)"
-                  }
                 }
               ],
               "semanticRole": "Theme"
+            },
+            {
+              "id": "cc50-c-zhi",
+              "role": "Particle",
+              "subRole": "focus",
+              "text": {
+                "hanzi": "之",
+                "pinyin": "zhī",
+                "translation": "(fronting marker)"
+              }
             },
             {
               "id": "cc50-c-v",
@@ -6200,7 +6306,7 @@
   {
     "id": "cc51",
     "category": "Topic-Comment (主題)",
-    "source": "《孟子·告子上》",
+    "source": "《孟子》· 告子上",
     "author": "Mencius",
     "chinese": "魚，我所欲也。",
     "pinyin": "Yú, wǒ suǒ yù yě.",
@@ -6226,28 +6332,17 @@
                 "translation": "Fish"
               },
               "semanticRole": "Theme"
-            },
-            {
-              "id": "cc51-t-comma",
-              "role": "Particle",
-              "subRole": "topic pause",
-              "text": {
-                "hanzi": "，",
-                "pinyin": ",",
-                "translation": ""
-              }
             }
           ]
         },
         {
           "id": "cc51-comment",
           "role": "Comment",
-          "subRole": "identity statement",
           "children": [
             {
               "id": "cc51-c-pred",
               "role": "Predicate",
-              "subRole": "所-nominalization",
+              "subRole": "nominalization",
               "children": [
                 {
                   "id": "cc51-c-subj",
@@ -6262,7 +6357,7 @@
                 {
                   "id": "cc51-c-suo",
                   "role": "Particle",
-                  "subRole": "nominalizer",
+                  "subRole": "object nominalizer",
                   "text": {
                     "hanzi": "所",
                     "pinyin": "suǒ",
@@ -6283,7 +6378,7 @@
             {
               "id": "cc51-c-ye",
               "role": "Particle",
-              "subRole": "assertive",
+              "subRole": "sentence-final",
               "text": {
                 "hanzi": "也",
                 "pinyin": "yě",
@@ -6302,7 +6397,7 @@
   {
     "id": "cc52",
     "category": "Topic-Comment (主題)",
-    "source": "《道德經·第三十一章》",
+    "source": "《道德經》· 第三十一章",
     "author": "Laozi",
     "chinese": "兵者，不祥之器。",
     "pinyin": "Bīng zhě, bù xiáng zhī qì.",
@@ -6318,7 +6413,6 @@
         {
           "id": "cc52-topic",
           "role": "Topic",
-          "subRole": "definition topic",
           "children": [
             {
               "id": "cc52-t-n",
@@ -6333,21 +6427,11 @@
             {
               "id": "cc52-t-zhe",
               "role": "Particle",
-              "subRole": "topic pause marker",
+              "subRole": "nominalizer",
               "text": {
                 "hanzi": "者",
                 "pinyin": "zhě",
                 "translation": "(as for)"
-              }
-            },
-            {
-              "id": "cc52-t-comma",
-              "role": "Particle",
-              "subRole": "topic pause",
-              "text": {
-                "hanzi": "，",
-                "pinyin": ",",
-                "translation": ""
               }
             }
           ]
@@ -6355,7 +6439,6 @@
         {
           "id": "cc52-comment",
           "role": "Comment",
-          "subRole": "identity statement",
           "children": [
             {
               "id": "cc52-c-np",
@@ -6413,7 +6496,349 @@
     },
     "relatedIds": [
       "cc51",
+      "cc39",
+      "cc53"
+    ]
+  },
+  {
+    "id": "cc53",
+    "category": "Topic-Comment (主題)",
+    "source": "《史記》· 陳涉世家",
+    "author": "Sima Qian",
+    "chinese": "當立者乃公子扶蘇。",
+    "pinyin": "Dāng lì zhě nǎi gōngzǐ Fúsū.",
+    "translation": "The one who ought to be enthroned is Prince Fusu.",
+    "explanation": {
+      "en": "During the Qin succession crisis, Chen Sheng rallies his men by naming the rightful heir. *Grammatically,* this quote showcases **copular 乃** (nǎi, \"is indeed\"), one of the few classical words that links a Topic to a nominal identity Comment like modern 是. The Topic **當立者** (\"the one who ought to be enthroned\") wraps modal **當** + verb **立** inside the **者** nominalizer. Then **乃** serves as a **quasi-copula** equating that Topic with the Noun Phrase **公子扶蘇** (\"Prince Fusu\"), giving the judgment strong assertive force even without a final 也.",
+      "zh": "陈胜在秦末起义前以此句申明正统继承人。在句法上，本句展示了文言判断句中少见的判断准系词**乃**（相当于「就是、正是」）。话题**當立者**由能愿状语**當**（应当）、核心动词**立**（即位）与名词化助词**者**组成，意为「应当即位的人」；评论部分由准系词**乃**直接连接名词短语**公子扶蘇**，无需句末「也」即构成极具断言力度的身份判断。"
+    },
+    "tree": {
+      "id": "cc53-root",
+      "role": "Sentence",
+      "children": [
+        {
+          "id": "cc53-topic",
+          "role": "Topic",
+          "semanticRole": "Theme",
+          "children": [
+            {
+              "id": "cc53-dang",
+              "role": "Adjunct",
+              "subRole": "modal",
+              "text": {
+                "hanzi": "當",
+                "pinyin": "dāng",
+                "translation": "ought to"
+              }
+            },
+            {
+              "id": "cc53-li",
+              "role": "Head Verb",
+              "text": {
+                "hanzi": "立",
+                "pinyin": "lì",
+                "translation": "be enthroned"
+              }
+            },
+            {
+              "id": "cc53-zhe",
+              "role": "Particle",
+              "subRole": "nominalizer",
+              "text": {
+                "hanzi": "者",
+                "pinyin": "zhě",
+                "translation": "the one who"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cc53-comment",
+          "role": "Comment",
+          "children": [
+            {
+              "id": "cc53-nai",
+              "role": "Copula",
+              "subRole": "quasi-copula",
+              "text": {
+                "hanzi": "乃",
+                "pinyin": "nǎi",
+                "translation": "is indeed"
+              }
+            },
+            {
+              "id": "cc53-np",
+              "role": "Noun Phrase",
+              "children": [
+                {
+                  "id": "cc53-attr",
+                  "role": "Attributive",
+                  "text": {
+                    "hanzi": "公子",
+                    "pinyin": "gōngzǐ",
+                    "translation": "Prince"
+                  }
+                },
+                {
+                  "id": "cc53-hn",
+                  "role": "Head Noun",
+                  "semanticRole": "Theme",
+                  "text": {
+                    "hanzi": "扶蘇",
+                    "pinyin": "Fúsū",
+                    "translation": "Fusu"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "relatedIds": [
+      "cc52",
       "cc39"
+    ]
+  },
+  {
+    "id": "cc54",
+    "category": "Rhetorical Patterns (反問)",
+    "source": "《晉書》· 王羲之傳",
+    "author": "Wang Xizhi",
+    "chinese": "死生亦大矣，豈不痛哉！",
+    "pinyin": "Sǐ shēng yì dà yǐ, qǐ bù tòng zāi!",
+    "translation": "Life and death are momentous indeed; how could this not be grievous!",
+    "explanation": {
+      "en": "From Wang Xizhi's celebrated *Preface to the Orchid Pavilion* (蘭亭集序), this line reflects on human mortality. *Grammatically,* it pairs a full clausal Topic (**死生亦大矣**, \"life and death are indeed momentous\", closed by conclusive particle **矣**) with a classic **豈不…哉** rhetorical exclamation. The adverb **豈** (qǐ, \"how could...\") opens the rhetorical frame, **不** negates the adjectival predicate **痛** (\"grievous\"), and sentence-final **哉** (zāi) seals the comment with intense emotional force, asserting that mortality is deeply painful.",
+      "zh": "出自王羲之名篇《兰亭集序》（载于《晋书·王羲之传》），抒发对生死无常的深沉感慨。全句以完整小句**死生亦大矣**作话题框架（句末**矣**表确认收束），评论部分采用经典的**豈不……哉**反问感叹句式：反问副词**豈**（「难道、怎么」）开启语势，否定词**不**修饰形容词谓语**痛**（悲痛），句末感叹反问助词**哉**强力收束，以反问语气强化「实在令人悲痛」的断言。"
+    },
+    "tree": {
+      "id": "cc54-root",
+      "role": "Sentence",
+      "children": [
+        {
+          "id": "cc54-topic",
+          "role": "Topic",
+          "children": [
+            {
+              "id": "cc54-subj",
+              "role": "Subject",
+              "semanticRole": "Theme",
+              "text": {
+                "hanzi": "死生",
+                "pinyin": "sǐ shēng",
+                "translation": "life and death"
+              }
+            },
+            {
+              "id": "cc54-yi1",
+              "role": "Adjunct",
+              "subRole": "scope",
+              "text": {
+                "hanzi": "亦",
+                "pinyin": "yì",
+                "translation": "indeed"
+              }
+            },
+            {
+              "id": "cc54-da",
+              "role": "Head Verb",
+              "subRole": "adjectival predicate",
+              "text": {
+                "hanzi": "大",
+                "pinyin": "dà",
+                "translation": "momentous"
+              }
+            },
+            {
+              "id": "cc54-yi2",
+              "role": "Particle",
+              "subRole": "sentence-final",
+              "text": {
+                "hanzi": "矣",
+                "pinyin": "yǐ",
+                "translation": "(settled state)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cc54-comment",
+          "role": "Comment",
+          "subRole": "rhetorical question",
+          "children": [
+            {
+              "id": "cc54-qi",
+              "role": "Adjunct",
+              "subRole": "rhetorical question",
+              "text": {
+                "hanzi": "豈",
+                "pinyin": "qǐ",
+                "translation": "how could"
+              }
+            },
+            {
+              "id": "cc54-bu",
+              "role": "Adjunct",
+              "subRole": "negation",
+              "text": {
+                "hanzi": "不",
+                "pinyin": "bù",
+                "translation": "not"
+              }
+            },
+            {
+              "id": "cc54-tong",
+              "role": "Head Verb",
+              "subRole": "adjectival predicate",
+              "text": {
+                "hanzi": "痛",
+                "pinyin": "tòng",
+                "translation": "be grievous"
+              }
+            },
+            {
+              "id": "cc54-zai",
+              "role": "Particle",
+              "subRole": "question particle",
+              "text": {
+                "hanzi": "哉",
+                "pinyin": "zāi",
+                "translation": "(rhetorical !)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "relatedIds": [
+      "cc1",
+      "cc9"
+    ]
+  },
+  {
+    "id": "cc55",
+    "category": "Coverbs & Prepositions (於/以/焉)",
+    "source": "《論語》· 學而篇",
+    "author": "Zengzi (Confucius's disciple)",
+    "chinese": "為人謀而不忠乎？",
+    "pinyin": "Wèi rén móu ér bù zhōng hū?",
+    "translation": "In planning on behalf of others, have I failed to be wholehearted?",
+    "explanation": {
+      "en": "Immediately following **吾日三省吾身** (cc8), Zengzi lists his first daily self-examination question. *Grammatically,* this quote illustrates fourth-tone **為** (wèi, \"for / on behalf of\") functioning as a **benefactive coverb** inside a pre-verbal **Adjunct** (**為人**, \"on behalf of others\") modifying **謀** (\"plan / counsel\"). Contrast this prepositional reading of **為** (wèi) with second-tone **為** (wéi) as quasi-copula (cc39), transformative verb (cc40), or passive marker (cc41). The speaker **[吾]** is omitted via pro-drop, contrastive **而** links planning to the negated predicate **不忠**, and **乎** closes the self-interrogation.",
+      "zh": "紧接在**吾日三省吾身**（cc8）之后，曾子提出每日自省的第一问。在句法上，本句展示了去声读音的**為**（wèi，「替、为了」）作为介词构成动词前**受益状语**（**為人**，「替别人」）修饰动词**謀**（谋划）。注意将此处的介词**為**（wèi）与阳平读音的准系词**為**（cc39）、转化动词**為**（cc40）及被动标记**為**（cc41）区分开。主语**[吾]**因语境承前省略，转折连词**而**引出否定谓语**不忠**，句末**乎**收束反躬自问。"
+    },
+    "tree": {
+      "id": "cc55-root",
+      "role": "Sentence",
+      "children": [
+        {
+          "id": "cc55-ghost",
+          "role": "Topic",
+          "subRole": "pro-drop",
+          "semanticRole": "Agent",
+          "isDropped": true,
+          "impliedText": "吾",
+          "refersToId": null
+        },
+        {
+          "id": "cc55-comment",
+          "role": "Comment",
+          "subRole": "rhetorical question",
+          "children": [
+            {
+              "id": "cc55-vp1",
+              "role": "Verb Phrase",
+              "children": [
+                {
+                  "id": "cc55-pp",
+                  "role": "Adjunct",
+                  "subRole": "target",
+                  "children": [
+                    {
+                      "id": "cc55-wei",
+                      "role": "Preposition",
+                      "text": {
+                        "hanzi": "為",
+                        "pinyin": "wèi",
+                        "translation": "for / on behalf of"
+                      }
+                    },
+                    {
+                      "id": "cc55-ren",
+                      "role": "Object",
+                      "text": {
+                        "hanzi": "人",
+                        "pinyin": "rén",
+                        "translation": "others"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "cc55-mou",
+                  "role": "Head Verb",
+                  "text": {
+                    "hanzi": "謀",
+                    "pinyin": "móu",
+                    "translation": "plan / counsel"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cc55-er",
+              "role": "Particle",
+              "subRole": "contrastive connective",
+              "text": {
+                "hanzi": "而",
+                "pinyin": "ér",
+                "translation": "yet"
+              }
+            },
+            {
+              "id": "cc55-vp2",
+              "role": "Verb Phrase",
+              "children": [
+                {
+                  "id": "cc55-bu",
+                  "role": "Adjunct",
+                  "subRole": "negation",
+                  "text": {
+                    "hanzi": "不",
+                    "pinyin": "bù",
+                    "translation": "not"
+                  }
+                },
+                {
+                  "id": "cc55-zhong",
+                  "role": "Head Verb",
+                  "subRole": "adjectival predicate",
+                  "text": {
+                    "hanzi": "忠",
+                    "pinyin": "zhōng",
+                    "translation": "wholehearted / loyal"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cc55-hu",
+              "role": "Particle",
+              "subRole": "question particle",
+              "text": {
+                "hanzi": "乎",
+                "pinyin": "hū",
+                "translation": "(question ?)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "relatedIds": [
+      "cc8",
+      "cc21"
     ]
   }
 ]

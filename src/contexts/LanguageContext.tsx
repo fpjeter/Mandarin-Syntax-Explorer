@@ -1,17 +1,16 @@
 import React, { createContext, useContext, useState } from 'react';
 import type { ReactNode } from 'react';
-
-type LanguageMode = 'en' | 'zh';
+import type { Language } from '../types/i18n';
 
 interface LanguageContextProps {
-    language: LanguageMode;
+    language: Language;
     toggleLanguage: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [language, setLanguage] = useState<LanguageMode>('en');
+    const [language, setLanguage] = useState<Language>('en');
 
     const toggleLanguage = () => {
         setLanguage((prev) => (prev === 'en' ? 'zh' : 'en'));

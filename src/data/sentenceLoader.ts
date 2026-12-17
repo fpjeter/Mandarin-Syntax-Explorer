@@ -12,15 +12,22 @@ export interface SentenceDataset {
   indexById: Map<string, number>;
 }
 
-function buildDataset(
+function getCategorySortRank(category: string, categoryOrder: readonly string[]): number {
+  const idx = categoryOrder.indexOf(category);
+  return idx === -1 ? Number.MAX_SAFE_INTEGER : idx;
+}
+
+export function buildDataset(
   sentences: SentenceData[],
   categoryOrder: readonly string[],
 ): SentenceDataset {
   const byId = new Map(sentences.map(s => [s.id, s]));
-  const sorted = [...sentences].sort(
-    (a, b) =>
-      categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category),
-  );
+  const sorted = [...sentences].sort((a, b) => {
+    const rankDiff =
+      getCategorySortRank(a.category, categoryOrder) -
+      getCategorySortRank(b.category, categoryOrder);
+    return rankDiff !== 0 ? rankDiff : a.category.localeCompare(b.category);
+  });
   const indexById = new Map(sorted.map((s, i) => [s.id, i]));
   return { sentences, byId, sorted, indexById };
 }
@@ -41,11 +48,16 @@ export function loadModernSentences(): Promise<SentenceDataset> {
   if (modernCache) return Promise.resolve(modernCache);
   if (modernPromise) return modernPromise;
 
-  modernPromise = import('./modern_sentences.json').then(m => {
-    modernCache = buildDataset(m.default as SentenceData[], SENTENCE_CATEGORIES);
-    modernPromise = null;
-    return modernCache;
-  });
+  modernPromise = import('./modern_sentences.json')
+    .then(m => {
+      modernCache = buildDataset(m.default as unknown as SentenceData[], SENTENCE_CATEGORIES);
+      modernPromise = null;
+      return modernCache;
+    })
+    .catch(err => {
+      modernPromise = null;
+      throw err;
+    });
   return modernPromise;
 }
 
@@ -57,10 +69,15 @@ export function loadClassicalSentences(): Promise<SentenceDataset> {
   if (classicalCache) return Promise.resolve(classicalCache);
   if (classicalPromise) return classicalPromise;
 
-  classicalPromise = import('./classical_sentences.json').then(m => {
-    classicalCache = buildDataset(m.default as SentenceData[], CLASSICAL_CATEGORIES);
-    classicalPromise = null;
-    return classicalCache;
-  });
+  classicalPromise = import('./classical_sentences.json')
+    .then(m => {
+      classicalCache = buildDataset(m.default as unknown as SentenceData[], CLASSICAL_CATEGORIES);
+      classicalPromise = null;
+      return classicalCache;
+    })
+    .catch(err => {
+      classicalPromise = null;
+      throw err;
+    });
   return classicalPromise;
 }
